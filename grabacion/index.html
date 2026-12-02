@@ -8,7 +8,7 @@
 <meta name="description" content="Mira la grabación de la clase en vivo con Alejandro Quiñones: construye un patrimonio de $200K mínimo, desde cero e incluso con poco capital.">
 <meta property="og:title" content="▶️ Grabación de la clase · Construye un patrimonio de $200K mínimo">
 <meta property="og:description" content="Si no pudiste estar en vivo, o la quieres ver de nuevo, aquí está completa.">
-<meta property="og:image" content="https://aqfinanzas.com/img/grabacion-19nov.jpg">
+<meta property="og:image" content="https://aqfinanzas.com/img/grabacion-clase.jpg">
 <link rel="icon" href="../img/logo-aq-color.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -33,6 +33,11 @@ p{margin:0}
 .sub{color:var(--claro);font-size:1.05rem;margin-top:12px}
 .video{margin-top:24px;border-radius:var(--r);overflow:hidden;background:#000;box-shadow:0 30px 70px -25px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.12);position:relative;padding-top:62.9%}
 .video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.portada{position:absolute;inset:0;z-index:2;border:0;padding:0;margin:0;cursor:pointer;background:#000 url(../img/grabacion-clase.jpg) center/cover no-repeat}
+.portada .play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:86px;height:86px;border-radius:50%;background:var(--naranja);box-shadow:0 10px 40px rgba(240,74,3,.6);display:grid;place-items:center;transition:transform .15s}
+.portada:hover .play{transform:translate(-50%,-50%) scale(1.08)}
+.portada .play:after{content:"";margin-left:7px;border-left:28px solid #fff;border-top:17px solid transparent;border-bottom:17px solid transparent}
+.portada.fuera{display:none}
 .meta{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;margin-top:14px;color:var(--claro);font-size:.9rem}
 .meta b{color:#fff}
 .bloque{margin-top:44px}
@@ -74,21 +79,22 @@ footer{text-align:center;color:rgba(185,194,232,.6);font-size:.78rem;padding:40p
   </section>
 
   <div class="video">
-    <iframe id="vid" src="https://player.vimeo.com/video/1248544099?h=14a258fcf7&title=0&byline=0&portrait=0&dnt=1" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen title="Grabación de la clase · 19 de noviembre"></iframe>
+    <iframe id="vid" src="https://player.vimeo.com/video/1248544099?h=14a258fcf7&title=0&byline=0&portrait=0&dnt=1" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen title="Grabación de la clase en vivo"></iframe>
+    <button class="portada" id="portada" aria-label="Ver la grabación"><span class="play"></span></button>
   </div>
-  <div class="meta"><span>📅 <b>Jueves 19 de noviembre</b></span><span>⏱️ <b>1 h 25 min</b></span><span>🎙️ <b>Alejandro Quiñones</b></span></div>
+  <div class="meta"><span>📅 <b>Jueves 3 de diciembre</b></span><span>⏱️ <b>1 h 25 min</b></span><span>🎙️ <b>Alejandro Quiñones</b></span></div>
 
   <section class="bloque angosto">
     <h2>Lo que vas a aprender</h2>
     <p class="intro">Toca cualquier tema y el video salta a ese momento.</p>
     <ul class="lista">
       <li data-t="0"><div class="num">1</div><div><b>Las creencias que nos frenan <em>· min 0</em></b><span>Por qué tanta gente no aprovecha las oportunidades de la bolsa: pensar que necesita un gran capital o saber muchísimo.</span></div></li>
-      <li data-t="540"><div class="num">2</div><div><b>Una advertencia honesta <em>· min 9</em></b><span>Esto no es una fórmula mágica: es un proceso con método, paciencia y disciplina.</span></div></li>
-      <li data-t="1260"><div class="num">3</div><div><b>Los 3 tipos de inversión <em>· min 21</em></b><span>Bienes raíces, negocios y mercado bursátil, y por qué nos enfocamos en la bolsa.</span></div></li>
-      <li data-t="2160"><div class="num">4</div><div><b>Secreto 1: la riqueza se construye a mediano y largo plazo <em>· min 36</em></b><span>Olvídate del golpe de suerte. Viste cómo se puede empezar con aportes de US$75 al mes y el poder del tiempo.</span></div></li>
-      <li data-t="2340"><div class="num">5</div><div><b>Ahorrar no es lo mismo que invertir <em>· min 39</em></b><span>El ahorro es un paso importante, pero solo con él no vas a llegar a tu meta financiera.</span></div></li>
-      <li data-t="2700"><div class="num">6</div><div><b>Secreto 2: necesitas al menos tres tipos de ingresos <em>· min 45</em></b><span>Si no los tienes, tus finanzas están en riesgo. Aquí entra el camino de corto plazo y el Método RCR: pérdidas controladas, ganancias grandes.</span></div></li>
-      <li data-t="3120"><div class="num">7</div><div><b>Secreto 3: un método probado + inteligencia artificial <em>· min 52</em></b><span>De dónde viene el Método RCR, cómo lo unimos con la IA para encontrar oportunidades y las herramientas que usamos.</span></div></li>
+      <li data-t="527"><div class="num">2</div><div><b>Una advertencia honesta <em>· min 9</em></b><span>Esto no es una fórmula mágica: es un proceso con método, paciencia y disciplina.</span></div></li>
+      <li data-t="1247"><div class="num">3</div><div><b>Los 3 tipos de inversión <em>· min 21</em></b><span>Bienes raíces, negocios y mercado bursátil, y por qué nos enfocamos en la bolsa.</span></div></li>
+      <li data-t="2147"><div class="num">4</div><div><b>Secreto 1: la riqueza se construye a mediano y largo plazo <em>· min 36</em></b><span>Olvídate del golpe de suerte. Viste cómo se puede empezar con aportes de US$75 al mes y el poder del tiempo.</span></div></li>
+      <li data-t="2327"><div class="num">5</div><div><b>Ahorrar no es lo mismo que invertir <em>· min 39</em></b><span>El ahorro es un paso importante, pero solo con él no vas a llegar a tu meta financiera.</span></div></li>
+      <li data-t="2687"><div class="num">6</div><div><b>Secreto 2: necesitas al menos tres tipos de ingresos <em>· min 45</em></b><span>Si no los tienes, tus finanzas están en riesgo. Aquí entra el camino de corto plazo y el Método RCR: pérdidas controladas, ganancias grandes.</span></div></li>
+      <li data-t="3107"><div class="num">7</div><div><b>Secreto 3: un método probado + inteligencia artificial <em>· min 52</em></b><span>De dónde viene el Método RCR, cómo lo unimos con la IA para encontrar oportunidades y las herramientas que usamos.</span></div></li>
     </ul>
   </section>
 
@@ -125,7 +131,7 @@ footer{text-align:center;color:rgba(185,194,232,.6);font-size:.78rem;padding:40p
     <span>Esa es la diferencia del Método RCR.</span>
   </div>
 
-  <p class="aviso angosto">📌 <b>Mantente atento mañana viernes 20 de noviembre.</b><br>Te escribo por la comunidad y por correo con lo que te anuncié al final de la clase.</p>
+  <p class="aviso angosto">📌 <b>Mantente atento mañana viernes 4 de diciembre.</b><br>Te escribo por la comunidad y por correo con lo que te anuncié al final de la clase.</p>
 
   <div class="yo">
     <img src="../img/aq-autor-circulo.jpg" alt="Alejandro Quiñones">
@@ -136,12 +142,12 @@ footer{text-align:center;color:rgba(185,194,232,.6);font-size:.78rem;padding:40p
 
 <script src="https://player.vimeo.com/api/player.js"></script>
 <script>
-try{var pl=new Vimeo.Player(document.getElementById("vid"));document.querySelectorAll(".lista li[data-t]").forEach(function(li){li.addEventListener("click",function(){var t=+li.dataset.t;pl.setCurrentTime(t).then(function(){pl.play()});document.querySelector(".video").scrollIntoView({behavior:"smooth",block:"center"});try{clarity("event","capitulo_"+t)}catch(e){}})})}catch(e){}
+try{var pl=new Vimeo.Player(document.getElementById("vid"));var po=document.getElementById("portada");function quitar(){po.classList.add("fuera")}po.addEventListener("click",function(){quitar();pl.play()});pl.on("play",quitar);document.querySelectorAll(".lista li[data-t]").forEach(function(li){li.addEventListener("click",function(){var t=+li.dataset.t;pl.setCurrentTime(t).then(function(){pl.play()});document.querySelector(".video").scrollIntoView({behavior:"smooth",block:"center"});try{clarity("event","capitulo_"+t)}catch(e){}})})}catch(e){}
 (function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","z3rvf294da");
 !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
 fbq('init','1875412480497286');
 fbq('track','PageView');
-try{clarity('set','pagina','grabacion-19nov')}catch(e){}
+try{clarity('set','pagina','grabacion-3dic')}catch(e){}
 </script>
 </body>
 </html>
