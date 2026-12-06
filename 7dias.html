@@ -345,9 +345,13 @@ fbq('init','1875412480497286');fbq('track','PageView');</script>
   var COMUNIDAD='https://go.wha.link/el651b';
   var q=location.search||'';
   function utm(k,d){var m=q.match(new RegExp(k+'=([^&]+)'));return m?decodeURIComponent(m[1]):d;}
-  function ev(n,p){try{fbq('trackCustom',n,p||{});}catch(e){}try{clarity('event',n);}catch(e){}}
+  // Panel de la prueba (app.excedente.net/api/prueba7): visitas y pasos del registro, con su campaña y anuncio.
+  function p7(tipo,extra){try{var d=JSON.stringify(Object.assign({accion:'ev',tipo:tipo,dev:dev,campana:utm('utm_campaign','directo'),anuncio:utm('utm_content','')},extra||{}));if(navigator.sendBeacon)navigator.sendBeacon('https://app.excedente.net/api/prueba7',new Blob([d],{type:'text/plain'}));else fetch('https://app.excedente.net/api/prueba7',{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:d});}catch(e){}}
+  var P7M={Abrio_Registro_7dias:'abrio_registro',Clic_Comunidad_7dias:'clic_comunidad',Ya_me_uni_7dias:'ya_me_uni'};
+  function ev(n,p){try{fbq('trackCustom',n,p||{});}catch(e){}try{clarity('event',n);}catch(e){}if(P7M[n])p7(P7M[n]);}
   var dev;try{dev=localStorage.getItem('aq_dev');if(!dev){dev='web-'+Date.now().toString(36)+Math.random().toString(36).slice(2,8);localStorage.setItem('aq_dev',dev);}}catch(e){dev='web-'+Date.now().toString(36);}
   var prev={};try{prev=JSON.parse(localStorage.getItem('siete_datos')||'{}');}catch(e){}
+  p7('visita_landing');
 
   // barra fija en móvil después del hero
   var barra=document.getElementById('barra'),hero=document.querySelector('.hero');

@@ -47,6 +47,9 @@
      personal: termina a las 12 de la noche de su día 7, en su hora local. Reemplaza las 24 h. */
   function leerP7() { try { var v = +localStorage.getItem('aq_p7_fin'); if (v) return v; } catch (e) {} var m = document.cookie.match(/(?:^|; )aq_p7_fin=(\d+)/); return m ? +m[1] : 0; }
   var P7FIN = leerP7(); if (P7FIN) fin = P7FIN;
+  // Panel de la prueba: visita a la página de venta y clic en pagar de quienes vienen de la prueba.
+  function p7ev(tipo) { try { var d = JSON.stringify({ accion: 'ev', tipo: tipo, detalle: location.pathname }); if (navigator.sendBeacon) navigator.sendBeacon('https://app.excedente.net/api/prueba7', new Blob([d], { type: 'text/plain' })); } catch (e) {} }
+  if (P7FIN) { p7ev('visita_venta'); document.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('a.pagar'); if (a) p7ev('checkout'); }, true); }
   var forzar = /(^|[?&])reloj=vencido/.test(qs) || Date.now() >= fin;
   function vencido() { return forzar; }
   var CERRADO = EST === 'cerrado', ANTES = EST === 'antes';
