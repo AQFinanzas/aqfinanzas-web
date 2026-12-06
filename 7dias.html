@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>7 días en la app Excedente · Aprende a invertir en la bolsa de EE. UU.</title>
+<meta name="description" content="Entra 7 días a la app Excedente: lecciones cortas con la voz de Alejandro Quiñones, tu primera operación en un demo con precios reales y tu premio Bronce.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="7 días en la app Excedente">
+<meta property="og:description" content="Aprende a invertir en la bolsa de EE. UU. paso a paso, desde tu celular.">
+<meta property="og:image" content="https://aqfinanzas.com/img/oferta/reto14-app-hero.webp">
+<link rel="icon" href="/img/logo-excedente.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap">
+<style>
+:root{--navy:#02005B;--navy2:#1C1982;--naranja:#F14900;--cielo:#2793F8;--papel:#F6F7FB;--tinta:#14142B;--gris:#5B5E78;--borde:#E3E5F0;--bronce:#B8722F}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--papel);color:var(--tinta);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+h1,h2,h3{margin:0;font-weight:900;letter-spacing:-.03em;line-height:1.08;text-wrap:balance}
+p{margin:0}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.eyebrow{font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;font-weight:800}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--naranja);color:#fff;font-weight:800;font-size:1.08rem;padding:18px 30px;border-radius:14px;border:0;cursor:pointer;text-decoration:none;box-shadow:0 10px 24px rgba(241,73,0,.32);transition:transform .15s,box-shadow .15s;font-family:inherit;width:100%;max-width:420px}
+.btn:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(241,73,0,.4)}
+.micro{font-size:.86rem;opacity:.85;margin-top:12px}
+/* hero */
+.hero{background:radial-gradient(1200px 600px at 80% -10%,#2a2aa8 0%,transparent 60%),var(--navy);color:#fff;padding:22px 0 64px;overflow:hidden}
+.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:34px}
+.top img{height:44px;width:auto;filter:brightness(0) invert(1)}
+.pill{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:6px 14px;font-size:.8rem;font-weight:700}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
+.hero .eyebrow{color:#FFB48F}
+.hero h1{font-size:clamp(2.1rem,5.2vw,3.5rem);margin:14px 0 18px}
+.hero h1 em{font-style:normal;color:#FFB48F}
+.hero .sub{font-size:1.15rem;color:#D9DBFF;max-width:560px;margin-bottom:26px}
+.checks{list-style:none;padding:0;margin:0 0 28px;display:grid;gap:10px}
+.checks li{display:flex;gap:10px;align-items:flex-start;font-weight:600}
+.checks li:before{content:"✓";flex:none;width:24px;height:24px;border-radius:50%;background:var(--naranja);color:#fff;display:grid;place-items:center;font-size:.8rem;font-weight:900;margin-top:2px}
+.hero-img{border-radius:22px;box-shadow:0 30px 60px rgba(0,0,0,.45)}
+/* medios */
+.medios{background:#fff;border-bottom:1px solid var(--borde);padding:18px 0}
+.medios p{text-align:center;font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gris);font-weight:700;margin-bottom:10px}
+.logos{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px 26px}
+.logos img{height:34px;width:auto;filter:grayscale(1);opacity:.75}
+section{padding:72px 0}
+.titulo{text-align:center;max-width:760px;margin:0 auto 42px}
+.titulo .eyebrow{color:var(--naranja)}
+.titulo h2{font-size:clamp(1.8rem,4vw,2.6rem);margin:10px 0 14px;color:var(--navy)}
+.titulo p{color:var(--gris);font-size:1.08rem}
+/* dolor */
+.dolor{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:#fff;border:1px solid var(--borde);border-radius:18px;padding:26px}
+.card .ico{font-size:1.9rem;margin-bottom:10px}
+.card h3{font-size:1.15rem;color:var(--navy);margin-bottom:8px;letter-spacing:-.01em}
+.card p{color:var(--gris);font-size:.98rem}
+.giro{max-width:780px;margin:42px auto 0;text-align:center;font-size:1.25rem;font-weight:700;color:var(--navy)}
+.giro b{color:var(--naranja)}
+/* incluye */
+.incluye{background:#fff}
+.inc-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.inc{display:flex;gap:16px;background:var(--papel);border-radius:18px;padding:22px;border:1px solid var(--borde)}
+.inc .n{flex:none;width:48px;height:48px;border-radius:14px;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:1.4rem}
+.inc h3{font-size:1.08rem;color:var(--navy);margin-bottom:4px;letter-spacing:-.01em}
+.inc p{color:var(--gris);font-size:.96rem}
+.inc.destacado{background:linear-gradient(135deg,#FFF3EC,#FFE3D4);border-color:#FFC8AE}
+.inc.destacado .n{background:var(--naranja)}
+.bronce{grid-column:1/-1;display:flex;align-items:center;gap:22px;background:linear-gradient(135deg,#2B1708,#5A3415);color:#fff;border-radius:20px;padding:26px 28px}
+.medalla{flex:none;width:86px;height:86px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#F6D2A2,#D9944F 45%,#8A4C1C);display:grid;place-items:center;font-size:2.4rem;box-shadow:inset 0 0 0 5px rgba(255,235,200,.35),0 10px 24px rgba(0,0,0,.35)}
+.bronce h3{font-size:1.3rem;margin-bottom:6px}
+.bronce p{color:#F3D9BE}
+/* como funciona */
+.pasos{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;counter-reset:p}
+.paso{background:#fff;border:1px solid var(--borde);border-radius:18px;padding:26px;position:relative}
+.paso:before{counter-increment:p;content:counter(p);position:absolute;top:-16px;left:24px;width:36px;height:36px;border-radius:50%;background:var(--naranja);color:#fff;font-weight:900;display:grid;place-items:center}
+.paso h3{font-size:1.1rem;color:var(--navy);margin:8px 0 6px}
+.paso p{color:var(--gris);font-size:.96rem}
+/* autor */
+.autor{background:var(--navy);color:#fff}
+.autor-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:44px;align-items:center}
+.autor img{border-radius:22px;background:linear-gradient(180deg,#1C1982,#02005B)}
+.autor .eyebrow{color:#FFB48F}
+.autor h2{font-size:clamp(1.8rem,3.6vw,2.5rem);margin:10px 0 16px}
+.autor p{color:#D9DBFF;margin-bottom:14px}
+.datos{display:flex;flex-wrap:wrap;gap:12px;margin:22px 0}
+.dato{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:12px 16px}
+.dato b{display:block;font-size:1.35rem;color:#fff}
+.dato span{font-size:.82rem;color:#C7C9F5}
+.testi{background:#fff;color:var(--tinta);border-radius:18px;padding:22px;margin-top:8px}
+.testi .st{color:#F5A623;letter-spacing:2px}
+.testi p{color:var(--tinta);margin:6px 0}
+.testi small{color:var(--gris);font-weight:700}
+/* faq */
+.faq{max-width:780px;margin:0 auto;display:grid;gap:12px}
+details{background:#fff;border:1px solid var(--borde);border-radius:14px;padding:18px 22px}
+summary{font-weight:800;color:var(--navy);cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:14px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";color:var(--naranja);font-size:1.4rem;line-height:1}
+details[open] summary:after{content:"–"}
+details p{color:var(--gris);margin-top:10px}
+/* cierre */
+.cierre{background:radial-gradient(900px 500px at 50% 0%,#2a2aa8 0%,transparent 70%),var(--navy);color:#fff;text-align:center}
+.cierre h2{font-size:clamp(1.9rem,4.4vw,2.8rem);margin:0 auto 16px;max-width:760px}
+.cierre p{color:#D9DBFF;max-width:620px;margin:0 auto 28px;font-size:1.1rem}
+footer{background:#01003A;color:#9A9CC9;font-size:.8rem;padding:26px 0;text-align:center}
+footer p{max-width:820px;margin:0 auto 8px}
+/* barra fija móvil */
+.barra{position:fixed;left:0;right:0;bottom:0;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:rgba(2,0,91,.96);backdrop-filter:blur(8px);display:none;z-index:50;transform:translateY(110%);transition:transform .25s}
+.barra.ver{transform:none}
+.barra .btn{max-width:none;padding:15px}
+/* modal */
+.fondo{position:fixed;inset:0;background:rgba(2,0,40,.72);display:flex;align-items:center;justify-content:center;padding:16px;z-index:100}
+.caja{background:#fff;border-radius:22px;max-width:440px;width:100%;padding:28px 24px 24px;position:relative;max-height:92vh;overflow:auto;box-shadow:0 30px 70px rgba(0,0,0,.4)}
+.x{position:absolute;top:10px;right:12px;border:0;background:none;font-size:1.7rem;color:var(--gris);cursor:pointer;line-height:1}
+.prog{display:flex;gap:6px;margin:0 34px 16px 0}
+.prog i{flex:1;height:6px;border-radius:9px;background:var(--borde)}
+.prog i.on{background:var(--naranja)}
+.caja h3{font-size:1.4rem;color:var(--navy);margin-bottom:6px}
+.caja .s{color:var(--gris);font-size:.95rem;margin-bottom:18px}
+.l{display:block;font-size:.85rem;font-weight:700;color:var(--navy);margin-bottom:12px}
+.in{display:block;width:100%;margin-top:6px;padding:13px 14px;border:1.5px solid var(--borde);border-radius:12px;font:inherit;font-size:1rem;background:#fff;color:var(--tinta)}
+.in:focus{outline:none;border-color:var(--cielo);box-shadow:0 0 0 3px rgba(39,147,248,.18)}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tel{display:flex;gap:8px;margin-top:6px}
+.tel select{flex:none;width:118px;margin:0}
+.tel .in{margin:0}
+.err{color:#B91C1C;font-size:.86rem;font-weight:600;margin:-4px 0 10px}
+.ok{width:100%;max-width:none;margin-top:6px}
+.priv{font-size:.78rem;color:var(--gris);text-align:center;margin-top:12px}
+.wa{background:#25D366;box-shadow:0 10px 24px rgba(37,211,102,.35)}
+.ya{background:none;border:1.5px solid var(--borde);color:var(--navy);box-shadow:none;margin-top:10px}
+.ya:hover{border-color:var(--navy);box-shadow:none}
+.nota{background:#FFF7E8;border:1px solid #FFE1A8;border-radius:12px;padding:12px 14px;font-size:.88rem;color:#7A4B00;margin:14px 0 4px}
+@media (max-width:860px){
+  .hero-grid,.autor-grid{grid-template-columns:1fr}
+  .hero-img{margin-top:10px}
+  .dolor,.pasos,.inc-grid{grid-template-columns:1fr}
+  .bronce{flex-direction:column;text-align:center}
+  section{padding:56px 0}
+  .barra{display:block}
+  footer{padding-bottom:96px}
+  .btn{max-width:none}
+}
+</style>
+<!-- Meta Pixel -->
+<script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','1875412480497286');fbq('track','PageView');</script>
+<!-- Microsoft Clarity -->
+<script>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","z3rvf294da");clarity("set","pagina","7dias");</script>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="top"><img src="https://app.excedente.net/marca/excedente/logo.png" alt="Excedente"><span class="pill">Acceso por 7 días</span></div>
+    <div class="hero-grid">
+      <div>
+        <span class="eyebrow">App Excedente · 7 días para empezar</span>
+        <h1>Aprende a invertir en la bolsa de EE. UU. en <em>7 días</em>, paso a paso y desde tu celular</h1>
+        <p class="sub">Te abro la app Excedente por 7 días sin costo: lecciones cortas con mi voz, tu primera operación en un demo con precios reales y tu premio Bronce al terminar.</p>
+        <ul class="checks">
+          <li>Sin experiencia previa: empiezas desde cero</li>
+          <li>Practicas sin arriesgar ni un dólar de tu dinero</li>
+          <li>Solo 10–15 minutos al día</li>
+        </ul>
+        <button class="btn abrir" data-o="hero">Quiero mis 7 días →</button>
+        <p class="micro">Sin tarjeta · Sin compromiso · Te registras en 30 segundos</p>
+      </div>
+      <img class="hero-img" src="/img/oferta/reto14-app-hero.webp" alt="La app Excedente: lecciones cortas, Bruno te guía y velas japonesas" width="640" height="479">
+    </div>
+  </div>
+</header>
+
+<div class="medios">
+  <div class="wrap">
+    <p>Alejandro Quiñones ha aparecido en</p>
+    <div class="logos">
+      <img src="/img/medios/12265903.webp" alt="Bloomberg" loading="lazy">
+      <img src="/img/medios/12265860.webp" alt="RCN Noticias" loading="lazy">
+      <img src="/img/medios/12265862.webp" alt="Noticias Caracol" loading="lazy">
+      <img src="/img/medios/12265871.webp" alt="Globovisión" loading="lazy">
+      <img src="/img/medios/12265898.webp" alt="Gerente" loading="lazy">
+      <img src="/img/medios/12265867.webp" alt="Radio Panamá" loading="lazy">
+      <img src="/img/medios/UR.webp" alt="Unión Radio" loading="lazy">
+    </div>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <div class="titulo">
+      <span class="eyebrow">Seamos honestos</span>
+      <h2>Sabes que tu dinero debería trabajar para ti… pero no sabes por dónde empezar</h2>
+    </div>
+    <div class="dolor">
+      <div class="card"><div class="ico">😵‍💫</div><h3>Demasiada información</h3><p>Videos, gurús y términos en inglés. Terminas más confundido que cuando empezaste.</p></div>
+      <div class="card"><div class="ico">😰</div><h3>Miedo a perder</h3><p>Nadie quiere aprender con su propio dinero. Y nadie te dejó practicar primero.</p></div>
+      <div class="card"><div class="ico">⏳</div><h3>Cursos eternos</h3><p>Horas de teoría que nunca terminas. Tú necesitas algo práctico, corto y en tu celular.</p></div>
+    </div>
+    <p class="giro">Por eso creé la app Excedente: <b>aprendes a invertir como aprendes un idioma en el celular</b>, una lección corta a la vez y practicando desde el primer día.</p>
+  </div>
+</section>
+
+<section class="incluye">
+  <div class="wrap">
+    <div class="titulo">
+      <span class="eyebrow">Tus 7 días incluyen</span>
+      <h2>Todo lo que necesitas para dar tu primer paso como inversionista</h2>
+      <p>Acceso completo al nivel Bronce de la app Excedente durante 7 días.</p>
+    </div>
+    <div class="inc-grid">
+      <div class="inc"><div class="n">🎧</div><div><h3>Lecciones cortas con mi voz</h3><p>Animadas y fáciles de entender: qué es la bolsa, cómo leer un gráfico, velas japonesas, tendencias y cómo proteger tu dinero.</p></div></div>
+      <div class="inc destacado"><div class="n">📈</div><div><h3>Tu primera operación en el demo</h3><p>Compras y vendes en un simulador con precios reales del mercado de EE. UU. Aprendes haciendo, sin arriesgar tu dinero.</p></div></div>
+      <div class="inc"><div class="n">🧰</div><div><h3>Herramientas de inversionista</h3><p>Screener de acciones, calculadora de escenarios, registro de operaciones y más, cada una con su video de cómo usarla.</p></div></div>
+      <div class="inc"><div class="n">💬</div><div><h3>Comunidad Excedente 7 Días</h3><p>Cada día te comparto mi audio del día en la comunidad de WhatsApp para que avances con claridad.</p></div></div>
+      <div class="bronce">
+        <div class="medalla">🏅</div>
+        <div><h3>Gana tu premio Bronce</h3><p>Completa el nivel y recibe tu certificado Bronce en tu correo. La prueba de que ya entiendes cómo funciona la bolsa.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="titulo">
+      <span class="eyebrow">Así de simple</span>
+      <h2>Empiezas hoy en 3 pasos</h2>
+    </div>
+    <div class="pasos">
+      <div class="paso"><h3>Déjame tus datos</h3><p>Nombre, correo y WhatsApp. Te toma 30 segundos.</p></div>
+      <div class="paso"><h3>Entra a la comunidad</h3><p>Te unes a la Comunidad Excedente 7 Días, donde te acompaño cada día.</p></div>
+      <div class="paso"><h3>Abre la app y empieza</h3><p>Instálala en tu celular y comienza tu primera lección. Tus 7 días corren desde ese momento.</p></div>
+    </div>
+    <div style="text-align:center;margin-top:36px"><button class="btn abrir" data-o="pasos">Empezar mis 7 días →</button></div>
+  </div>
+</section>
+
+<section class="autor">
+  <div class="wrap autor-grid">
+    <img src="/img/aq-hero.webp" alt="Alejandro Quiñones" width="1000" height="1136" loading="lazy">
+    <div>
+      <span class="eyebrow">Quién te guía</span>
+      <h2>Soy Alejandro Quiñones</h2>
+      <p>Estratega de inversión, conferencista internacional y autor de <i>La Arquitectura del Dinero</i>. Llevo más de 15 años en el mundo de las finanzas y creé el Método RCR: Rentabilidad, Consistencia y Riesgo.</p>
+      <p>Diseñé la app Excedente para que cualquier persona, sin importar su experiencia, pueda aprender a invertir con claridad y sin miedo.</p>
+      <div class="datos">
+        <div class="dato"><b>+15 años</b><span>en finanzas e inversión</span></div>
+        <div class="dato"><b>Método RCR</b><span>Rentabilidad · Consistencia · Riesgo</span></div>
+        <div class="dato"><b>Autor</b><span>La Arquitectura del Dinero</span></div>
+      </div>
+      <div class="testi"><span class="st">★★★★★</span><p>"Lo veía muy lejano hasta que lo vi a usted. Aprender con usted es la mejor decisión que he tomado."</p><small>— Ana Caicedo, alumna</small></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="titulo">
+      <span class="eyebrow">Preguntas frecuentes</span>
+      <h2>Lo que quizás te estás preguntando</h2>
+    </div>
+    <div class="faq">
+      <details><summary>¿Tiene algún costo?</summary><p>No. Los 7 días no tienen costo y no te pido tarjeta. Solo tu nombre, correo y WhatsApp.</p></details>
+      <details><summary>¿Necesito saber de finanzas o de bolsa?</summary><p>No. La app empieza desde cero y te lleva paso a paso, con lecciones cortas y ejemplos sencillos.</p></details>
+      <details><summary>¿Necesito dinero para invertir?</summary><p>No. Durante los 7 días practicas en un demo con precios reales, sin poner tu dinero en riesgo.</p></details>
+      <details><summary>¿Cuánto tiempo al día necesito?</summary><p>Entre 10 y 15 minutos al día son suficientes para avanzar y ganar tu premio Bronce.</p></details>
+      <details><summary>¿Qué pasa al terminar los 7 días?</summary><p>Tu acceso termina y tu avance queda guardado. Si quieres seguir con el Método RCR, te mostraré cómo continuar. Si no, no pasa nada.</p></details>
+      <details><summary>¿Desde qué dispositivo la uso?</summary><p>Desde tu celular, tablet o computadora. Se instala en segundos desde el navegador.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="cierre">
+  <div class="wrap">
+    <h2>Dentro de 7 días puedes seguir pensándolo… o ya haber hecho tu primera operación</h2>
+    <p>Tus 7 días empiezan cuando entras. Tú decides si este es el momento de aprender a hacer crecer tu dinero.</p>
+    <button class="btn abrir" data-o="cierre">Quiero mis 7 días →</button>
+    <p class="micro">Sin tarjeta · Sin compromiso</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>Excedente · Alejandro Quiñones · <a href="/privacidad" style="color:#9A9CC9">Privacidad</a></p>
+    <p>Contenido educativo. Formación, no promesas: invertir implica riesgos y los resultados pasados no garantizan resultados futuros. Este sitio no forma parte de Meta ni está respaldado por Meta.</p>
+  </div>
+</footer>
+
+<div class="barra" id="barra"><button class="btn abrir" data-o="barra">Quiero mis 7 días →</button></div>
+
+<script>
+(function(){
+  var PAISES=[['ve','Venezuela','58'],['co','Colombia','57'],['us','Estados Unidos','1'],['pa','Panamá','507'],['mx','México','52'],['pe','Perú','51'],['cl','Chile','56'],['ar','Argentina','54'],['ec','Ecuador','593'],['es','España','34'],['bo','Bolivia','591'],['br','Brasil','55'],['ca','Canadá','1'],['cr','Costa Rica','506'],['sv','El Salvador','503'],['gt','Guatemala','502'],['hn','Honduras','504'],['ni','Nicaragua','505'],['py','Paraguay','595'],['pr','Puerto Rico','1'],['do','República Dominicana','1'],['uy','Uruguay','598']];
+  var COMUNIDAD='https://go.wha.link/el651b';
+  var q=location.search||'';
+  function utm(k,d){var m=q.match(new RegExp(k+'=([^&]+)'));return m?decodeURIComponent(m[1]):d;}
+  function ev(n,p){try{fbq('trackCustom',n,p||{});}catch(e){}try{clarity('event',n);}catch(e){}}
+  var dev;try{dev=localStorage.getItem('aq_dev');if(!dev){dev='web-'+Date.now().toString(36)+Math.random().toString(36).slice(2,8);localStorage.setItem('aq_dev',dev);}}catch(e){dev='web-'+Date.now().toString(36);}
+  var prev={};try{prev=JSON.parse(localStorage.getItem('siete_datos')||'{}');}catch(e){}
+
+  // barra fija en móvil después del hero
+  var barra=document.getElementById('barra'),hero=document.querySelector('.hero');
+  addEventListener('scroll',function(){barra.classList.toggle('ver',scrollY>hero.offsetHeight-80);},{passive:true});
+
+  function abrir(origen){
+    ev('Abrio_Registro_7dias',{origen:origen});
+    var m=document.createElement('div');m.className='fondo';m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');
+    var ops=PAISES.map(function(p){return '<option value="'+p[0]+'"'+((prev.pais||'ve')===p[0]?' selected':'')+'>'+p[1]+' +'+p[2]+'</option>';}).join('');
+    m.innerHTML='<div class="caja"><button class="x" aria-label="Cerrar">×</button><div class="prog"><i class="on"></i><i></i></div>'+
+      '<h3>Activa tus 7 días</h3><p class="s">Déjame tus datos para crear tu acceso a la app Excedente.</p>'+
+      '<form novalidate><div class="dos"><label class="l">Nombre<input class="in" name="n" autocomplete="given-name" placeholder="Tu nombre"></label><label class="l">Apellido<input class="in" name="a" autocomplete="family-name" placeholder="Tu apellido"></label></div>'+
+      '<label class="l">Correo<input class="in" name="c" type="email" autocomplete="email" inputmode="email" placeholder="tucorreo@gmail.com"></label>'+
+      '<label class="l">WhatsApp<span class="tel"><select class="in" name="p" aria-label="País">'+ops+'</select><input class="in" name="w" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="Tu número"></span></label>'+
+      '<p class="err" hidden></p><button type="submit" class="btn ok">Continuar →</button><p class="priv">🔒 Tus datos están seguros. Solo los uso para darte tu acceso y acompañarte.</p></form></div>';
+    document.body.appendChild(m);document.body.style.overflow='hidden';
+    var f=m.querySelector('form'),err=m.querySelector('.err');
+    if(prev.n)f.n.value=prev.n;if(prev.a)f.a.value=prev.a;if(prev.c)f.c.value=prev.c;if(prev.w)f.w.value=prev.w;
+    function cerrar(){m.remove();document.body.style.overflow='';}
+    m.querySelector('.x').onclick=cerrar;m.onclick=function(e){if(e.target===m)cerrar();};
+    setTimeout(function(){(f.n.value?f.c:f.n).focus();},60);
+    function cod(){var p=f.p.value;for(var i=0;i<PAISES.length;i++)if(PAISES[i][0]===p)return PAISES[i][2];return '';}
+    function marcar(el,t){err.textContent=t;err.hidden=false;el.style.borderColor='#B91C1C';el.focus();}
+    f.oninput=function(e){err.hidden=true;e.target.style.borderColor='';try{localStorage.setItem('siete_datos',JSON.stringify({n:f.n.value,a:f.a.value,c:f.c.value,w:f.w.value,pais:f.p.value}));}catch(x){}};
+    f.onsubmit=function(e){e.preventDefault();
+      var n=f.n.value.trim().replace(/\s+/g,' '),a=f.a.value.trim().replace(/\s+/g,' '),c=f.c.value.trim().toLowerCase(),cc=cod(),w=f.w.value.replace(/\D/g,'').replace(/^0+/,'');
+      if(cc&&w.indexOf(cc)===0&&w.length>cc.length+6)w=w.slice(cc.length);
+      if(n.length<2)return marcar(f.n,'Escribe tu nombre.');
+      if(a.length<2)return marcar(f.a,'Escribe tu apellido.');
+      if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(c))return marcar(f.c,'Revisa tu correo: así te llega tu acceso.');
+      if(w.length<7||w.length>11)return marcar(f.w,'Revisa tu número de WhatsApp.');
+      var wa=cc+w,nombre=n+' '+a;
+      try{fetch('https://app.aqfinanzas.com/api/lead',{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},keepalive:true,
+        body:JSON.stringify({tipo:'prueba7',dev:dev,nombre:nombre,correo:c,whatsapp:wa,origen:utm('utm_campaign','prueba7')+' · '+utm('utm_content','directo'),
+          detalle:{producto:'Prueba 7 días app Excedente',apellido:a,correo:c,pais:f.p.value,codigo:'+'+cc,whatsapp:wa,fuente:'aqfinanzas.com/7dias'}})}).catch(function(){});}catch(x){}
+      try{fbq('track','Lead',{content_name:'Prueba 7 dias Excedente'});fbq('track','CompleteRegistration');}catch(x){}
+      ev('Registro_7dias',{pais:f.p.value});try{clarity('set','pais',f.p.value);clarity('identify',c);clarity('set','registrado','si');}catch(x){}
+      paso2(n);
+    };
+    function paso2(n){
+      var caja=m.querySelector('.caja');
+      caja.innerHTML='<button class="x" aria-label="Cerrar">×</button><div class="prog"><i class="on"></i><i class="on"></i></div>'+
+        '<h3>¡Listo, '+n.replace(/[<>&"]/g,'')+'! Te falta un paso</h3><p class="s">Únete a la <b>Comunidad Excedente 7 Días</b> en WhatsApp. Ahí activo tu acceso a la app y cada día te comparto mi audio del día.</p>'+
+        '<a class="btn wa" href="'+COMUNIDAD+'" target="_blank" rel="noopener">Unirme a la comunidad</a>'+
+        '<p class="nota">Importante: quédate en la comunidad durante tus 7 días. Si te sales, tu acceso a la app se pausa.</p>'+
+        '<button class="btn ya">Ya me uní ✓</button>';
+      caja.querySelector('.x').onclick=cerrar;
+      caja.querySelector('.wa').onclick=function(){ev('Clic_Comunidad_7dias');};
+      caja.querySelector('.ya').onclick=function(){ev('Ya_me_uni_7dias');
+        caja.innerHTML='<button class="x" aria-label="Cerrar">×</button><h3>¡Bienvenido a Excedente! 🎉</h3><p class="s">En cuanto verifiquemos que ya estás en la comunidad, te llega a tu correo y a tu WhatsApp el acceso a la app Excedente para que empieces tus 7 días.</p><button class="btn ok">Entendido</button>';
+        caja.querySelector('.x').onclick=cerrar;caja.querySelector('.ok').onclick=cerrar;};
+    }
+  }
+  document.querySelectorAll('.abrir').forEach(function(b){b.onclick=function(){abrir(b.getAttribute('data-o'));};});
+})();
+</script>
+</body>
+</html>
