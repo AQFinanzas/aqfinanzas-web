@@ -141,6 +141,9 @@ footer p{max-width:820px;margin:0 auto 8px}
 .prog i.on{background:var(--naranja)}
 .caja h3{font-size:1.4rem;color:var(--navy);margin-bottom:6px}
 .caja .s{color:var(--gris);font-size:.95rem;margin-bottom:18px}
+.caja .sobre{font-size:3.4rem;text-align:center;line-height:1;margin:4px 0 10px;animation:sob .9s ease-out}
+@keyframes sob{0%{transform:scale(.3);opacity:0}70%{transform:scale(1.15)}100%{transform:scale(1);opacity:1}}
+.caja .ojo{background:#FFF7ED;border:1px solid #FED7AA;border-radius:12px;padding:12px 14px;font-size:.88rem;color:#7C2D12;margin-bottom:16px}
 .l{display:block;font-size:.85rem;font-weight:700;color:var(--navy);margin-bottom:12px}
 .in{display:block;width:100%;margin-top:6px;padding:13px 14px;border:1.5px solid var(--borde);border-radius:12px;font:inherit;font-size:1rem;background:#fff;color:var(--tinta)}
 .in:focus{outline:none;border-color:var(--cielo);box-shadow:0 0 0 3px rgba(39,147,248,.18)}
@@ -401,12 +404,13 @@ fbq('init','1875412480497286');fbq('track','PageView');</script>
     };
     var DAT=null,API7='https://app.excedente.net/api/prueba7',vig=null,vigN=0;
     function listo(url,msg){if(vig){clearInterval(vig);vig=null;}var caja=m.querySelector('.caja');if(!caja)return;
-      if(url){ev('Acceso_Listo_7dias');caja.innerHTML='<button class="x" aria-label="Cerrar">×</button><div class="prog"><i class="on"></i><i class="on"></i></div><h3>¡Tu acceso está activo! 🎉</h3><p class="s">Ya te vemos en la comunidad. Tus 7 días empiezan ahora: entra a la app Excedente e instálala en tu celular. También te envié el acceso a tu correo.</p><a class="btn ok" href="'+url+'&utm_source=landing&utm_medium=7dias">Entrar a mi app Excedente →</a>';}
+      if(url){ev('Acceso_Listo_7dias');var cor=DAT&&DAT.c?DAT.c.replace(/[<>&"]/g,''):'';caja.innerHTML='<button class="x" aria-label="Cerrar">×</button><div class="prog"><i class="on"></i><i class="on"></i></div><div class="sobre">📩</div><h3 style="text-align:center">¡Listo! Tu acceso a la app ya está en tu correo</h3><p class="s" style="text-align:center">Ya te vemos en la comunidad y tus 7 días empezaron. Te envié el acceso a la app Excedente'+(cor?' a <b>'+cor+'</b>':'')+'.</p><div class="ojo">¿No lo ves? Revisa <b>Spam</b> o <b>Promociones</b> y márcalo como «No es spam». El asunto es «🚀 Tus 7 días en Excedente empiezan hoy».</div><a class="btn ok" style="text-align:center;justify-content:center" href="'+url+'&utm_source=landing&utm_medium=7dias">O entra ya a tu app →</a>';}
       else caja.innerHTML='<button class="x" aria-label="Cerrar">×</button><h3>Ya tienes tu prueba</h3><p class="s">'+msg+'</p><a class="btn wa" href="https://wa.me/573105104847?text='+encodeURIComponent('Hola Alejandro, ya hice mi prueba de 7 días de Excedente y quiero seguir aprendiendo.')+'" target="_blank" rel="noopener">Escribirle a Alejandro</a>';
       caja.querySelector('.x').onclick=cerrar;}
     function revisar(){if(!DAT)return;fetch(API7,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({accion:'estado',correo:DAT.c,whatsapp:DAT.w})})
       .then(function(r){return r.json();}).then(function(j){if(j&&j.ok&&(j.estado==='activa'||j.estado==='terminada')&&j.url)listo(j.url);}).catch(function(){});}
-    function vigilar(){if(vig)return;vigN=0;vig=setInterval(function(){if(++vigN>72||!document.body.contains(m)){clearInterval(vig);vig=null;return;}revisar();},5000);}
+    document.addEventListener('visibilitychange',function(){if(!document.hidden&&vig)revisar();});
+    function vigilar(){if(vig)return;vigN=0;vig=setInterval(function(){if(++vigN>240||!document.body.contains(m)){clearInterval(vig);vig=null;return;}revisar();},5000);}
     function paso2(n){
       var caja=m.querySelector('.caja');
       caja.innerHTML='<button class="x" aria-label="Cerrar">×</button><div class="prog"><i class="on"></i><i class="on"></i></div>'+
