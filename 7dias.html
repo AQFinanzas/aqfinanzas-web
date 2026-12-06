@@ -386,8 +386,23 @@ fbq('init','1875412480497286');fbq('track','PageView');</script>
           detalle:{producto:'Prueba 7 días app Excedente',apellido:a,correo:c,pais:f.p.value,codigo:'+'+cc,whatsapp:wa,fuente:'aqfinanzas.com/7dias'}})}).catch(function(){});}catch(x){}
       try{fbq('track','Lead',{content_name:'Prueba 7 dias Excedente'});fbq('track','CompleteRegistration');}catch(x){}
       ev('Registro_7dias',{pais:f.p.value});try{clarity('set','pais',f.p.value);clarity('identify',c);clarity('set','registrado','si');}catch(x){}
+      var tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||'';}catch(x){}
+      DAT={c:c,w:wa,n:n};
       paso2(n);
+      // 6-dic-2026: registro de la prueba en la app Excedente (activa el acceso cuando entra a la comunidad)
+      fetch(API7,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({accion:'registro',nombre:n,apellido:a,correo:c,whatsapp:wa,pais:f.p.value,tz:tz,origen:utm('utm_campaign','prueba7')+' · '+utm('utm_content','directo')})})
+        .then(function(r){return r.json();}).then(function(j){if(!j||!j.ok)return;
+          if(j.estado==='ya'){listo(null,'Este WhatsApp ya usó su prueba gratis de 7 días. Si quieres seguir aprendiendo, escríbeme por WhatsApp.');return;}
+          if((j.estado==='activa'||j.estado==='alumno')&&j.url)listo(j.url);}).catch(function(){});
     };
+    var DAT=null,API7='https://app.excedente.net/api/prueba7',vig=null,vigN=0;
+    function listo(url,msg){if(vig){clearInterval(vig);vig=null;}var caja=m.querySelector('.caja');if(!caja)return;
+      if(url){ev('Acceso_Listo_7dias');caja.innerHTML='<button class="x" aria-label="Cerrar">×</button><div class="prog"><i class="on"></i><i class="on"></i></div><h3>¡Tu acceso está activo! 🎉</h3><p class="s">Ya te vemos en la comunidad. Tus 7 días empiezan ahora: entra a la app Excedente e instálala en tu celular. También te envié el acceso a tu correo.</p><a class="btn ok" href="'+url+'&utm_source=landing&utm_medium=7dias">Entrar a mi app Excedente →</a>';}
+      else caja.innerHTML='<button class="x" aria-label="Cerrar">×</button><h3>Ya tienes tu prueba</h3><p class="s">'+msg+'</p><a class="btn wa" href="https://wa.me/573105104847?text='+encodeURIComponent('Hola Alejandro, ya hice mi prueba de 7 días de Excedente y quiero seguir aprendiendo.')+'" target="_blank" rel="noopener">Escribirle a Alejandro</a>';
+      caja.querySelector('.x').onclick=cerrar;}
+    function revisar(){if(!DAT)return;fetch(API7,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({accion:'estado',correo:DAT.c,whatsapp:DAT.w})})
+      .then(function(r){return r.json();}).then(function(j){if(j&&j.ok&&(j.estado==='activa'||j.estado==='terminada')&&j.url)listo(j.url);}).catch(function(){});}
+    function vigilar(){if(vig)return;vigN=0;vig=setInterval(function(){if(++vigN>72||!document.body.contains(m)){clearInterval(vig);vig=null;return;}revisar();},5000);}
     function paso2(n){
       var caja=m.querySelector('.caja');
       caja.innerHTML='<button class="x" aria-label="Cerrar">×</button><div class="prog"><i class="on"></i><i class="on"></i></div>'+
@@ -396,10 +411,10 @@ fbq('init','1875412480497286');fbq('track','PageView');</script>
         '<p class="nota">Importante: quédate en la comunidad durante tus 7 días. Si te sales, tu acceso a la app se pausa.</p>'+
         '<button class="btn ya">Ya me uní ✓</button>';
       caja.querySelector('.x').onclick=cerrar;
-      caja.querySelector('.wa').onclick=function(){ev('Clic_Comunidad_7dias');};
+      caja.querySelector('.wa').onclick=function(){ev('Clic_Comunidad_7dias');vigilar();};
       caja.querySelector('.ya').onclick=function(){ev('Ya_me_uni_7dias');
-        caja.innerHTML='<button class="x" aria-label="Cerrar">×</button><h3>¡Bienvenido a Excedente! 🎉</h3><p class="s">En cuanto verifiquemos que ya estás en la comunidad, te llega a tu correo y a tu WhatsApp el acceso a la app Excedente para que empieces tus 7 días.</p><button class="btn ok">Entendido</button>';
-        caja.querySelector('.x').onclick=cerrar;caja.querySelector('.ok').onclick=cerrar;};
+        caja.innerHTML='<button class="x" aria-label="Cerrar">×</button><h3>Verificando que estás en la comunidad…</h3><p class="s">Toma unos segundos. Cuando te veamos adentro, aquí mismo aparece el botón para entrar a tu app Excedente, y también te llega el acceso a tu correo.</p><p class="nota">¿Aún no entraste? <a href="'+COMUNIDAD+'" target="_blank" rel="noopener">Únete aquí a la comunidad</a>.</p>';
+        caja.querySelector('.x').onclick=cerrar;revisar();vigilar();};
     }
   }
   document.querySelectorAll('.abrir').forEach(function(b){b.onclick=function(){abrir(b.getAttribute('data-o'));};});

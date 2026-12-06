@@ -43,6 +43,10 @@
   var ini = leer();
   if (!ini || /(^|[?&])reloj=reiniciar/.test(qs) || (ahora >= REINICIO && ini < REINICIO)) { ini = ahora; guardar(ini); }
   var fin = ini + HORAS * 3600 * 1000;
+  /* 6-dic-2026: prueba gratis de 7 días de la app Excedente. Quien llega desde la app (aqfinanzas.com/p7?fin=…) tiene su contador
+     personal: termina a las 12 de la noche de su día 7, en su hora local. Reemplaza las 24 h. */
+  function leerP7() { try { var v = +localStorage.getItem('aq_p7_fin'); if (v) return v; } catch (e) {} var m = document.cookie.match(/(?:^|; )aq_p7_fin=(\d+)/); return m ? +m[1] : 0; }
+  var P7FIN = leerP7(); if (P7FIN) fin = P7FIN;
   var forzar = /(^|[?&])reloj=vencido/.test(qs) || Date.now() >= fin;
   function vencido() { return forzar; }
   var CERRADO = EST === 'cerrado', ANTES = EST === 'antes';
@@ -96,17 +100,19 @@
   function caja(clase) {
     var d = document.createElement('div'); d.className = 'p90r ' + (clase || '');
     d.innerHTML = (ANTES ? '<div><div class="t">🛒 El carrito abre el viernes 20 de noviembre</div><small>8:00 a. m. Colombia · 9:00 a. m. Venezuela. Abre en:</small></div>'
-      : '<div><div class="t">⏳ Tu precio especial de US$167 termina en</div><small>Después sube a US$397. Este tiempo es solo para ti.</small></div>') +
-      '<div class="d"><span data-h>00<i>HORAS</i></span><span data-m>00<i>MIN</i></span><span data-s>00<i>SEG</i></span></div>';
+      : '<div><div class="t">⏳ Tu precio especial de US$167 termina en</div><small>' + (P7FIN ? 'Cierra a las 12 de la noche de tu día 7. Después sube a US$397.' : 'Después sube a US$397. Este tiempo es solo para ti.') + '</small></div>') +
+      '<div class="d">' + (P7FIN ? '<span data-dd>0<i>DÍAS</i></span>' : '') + '<span data-h>00<i>HORAS</i></span><span data-m>00<i>MIN</i></span><span data-s>00<i>SEG</i></span></div>';
     return d;
   }
   var relojes = [];
   function tic() {
     var r = fin - Date.now();
     if (r <= 0 && !FORZ) { location.reload(); return; } // se venció con la página abierta: se muestra el precio nuevo
-    var p = partesT(r);
+    var p = partesT(r), dd = 0;
+    if (P7FIN) { dd = Math.floor(+p[0] / 24); var hh = +p[0] % 24; p[0] = (hh < 10 ? '0' : '') + hh; }
     relojes.forEach(function (el) {
-      if (el.classList.contains('p90fijo')) { el.textContent = (ANTES ? '🛒 El carrito abre en ' : '⏳ Precio especial termina en ') + p.join(':'); return; }
+      if (el.classList.contains('p90fijo')) { el.textContent = (ANTES ? '🛒 El carrito abre en ' : '⏳ Precio especial termina en ') + (dd ? dd + (dd === 1 ? ' día ' : ' días ') : '') + p.join(':'); return; }
+      var ed = el.querySelector('[data-dd]'); if (ed) ed.firstChild.nodeValue = dd;
       el.querySelector('[data-h]').firstChild.nodeValue = p[0];
       el.querySelector('[data-m]').firstChild.nodeValue = p[1];
       el.querySelector('[data-s]').firstChild.nodeValue = p[2];

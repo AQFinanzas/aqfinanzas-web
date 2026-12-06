@@ -1,0 +1,8 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>AQ Finanzas</title>
+<script>/* 6-dic-2026: entrada desde la app Excedente (prueba gratis de 7 días). Abre el Plan 90 Días en este navegador
+   y deja su contador personal (fin = 12 de la noche de su día 7, hora local), luego lleva a la página de venta. */
+(function(){var n='aq_hab_p90',t=Date.now();try{localStorage.setItem(n,String(t))}catch(e){}document.cookie=n+'='+t+';max-age=31536000;path=/;SameSite=Lax';
+var m=location.search.match(/[?&]fin=(\d{12,14})/);if(m){try{localStorage.setItem('aq_p7_fin',m[1])}catch(e){}document.cookie='aq_p7_fin='+m[1]+';max-age=31536000;path=/;SameSite=Lax';}
+var q=location.search.replace(/([?&])fin=\d+&?/,'$1').replace(/[?&]$/,'');location.replace('/90dias'+q);})();</script>
+</head><body></body></html>
