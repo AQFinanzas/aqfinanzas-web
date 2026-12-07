@@ -349,7 +349,9 @@ fbq('init','1875412480497286');fbq('track','PageView');</script>
   var q=location.search||'';
   function utm(k,d){var m=q.match(new RegExp(k+'=([^&]+)'));return m?decodeURIComponent(m[1]):d;}
   // Panel de la prueba (app.excedente.net/api/prueba7): visitas y pasos del registro, con su campaña y anuncio.
-  function p7(tipo,extra){try{var d=JSON.stringify(Object.assign({accion:'ev',tipo:tipo,dev:dev,campana:utm('utm_campaign','directo'),anuncio:utm('utm_content','')},extra||{}));if(navigator.sendBeacon)navigator.sendBeacon('https://app.excedente.net/api/prueba7',new Blob([d],{type:'text/plain'}));else fetch('https://app.excedente.net/api/prueba7',{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:d});}catch(e){}}
+  // Equipos de Alejandro: abrir una vez aqfinanzas.com/7dias?yo=1 y ese equipo deja de contar en el panel.
+  var YO=false;try{if(/[?&]yo=1/.test(location.search)){localStorage.setItem('aq_yo','1');history.replaceState(null,'',location.pathname);}YO=localStorage.getItem('aq_yo')==='1';}catch(e){}
+  function p7(tipo,extra){if(YO)return;try{var d=JSON.stringify(Object.assign({accion:'ev',tipo:tipo,dev:dev,campana:utm('utm_campaign','directo'),anuncio:utm('utm_content','')},extra||{}));if(navigator.sendBeacon)navigator.sendBeacon('https://app.excedente.net/api/prueba7',new Blob([d],{type:'text/plain'}));else fetch('https://app.excedente.net/api/prueba7',{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:d});}catch(e){}}
   var P7M={Abrio_Registro_7dias:'abrio_registro',Clic_Comunidad_7dias:'clic_comunidad',Ya_me_uni_7dias:'ya_me_uni'};
   function ev(n,p){try{fbq('trackCustom',n,p||{});}catch(e){}try{clarity('event',n);}catch(e){}if(P7M[n])p7(P7M[n]);}
   var dev;try{dev=localStorage.getItem('aq_dev');if(!dev){dev='web-'+Date.now().toString(36)+Math.random().toString(36).slice(2,8);localStorage.setItem('aq_dev',dev);}}catch(e){dev='web-'+Date.now().toString(36);}
