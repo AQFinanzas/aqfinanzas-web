@@ -396,6 +396,9 @@ fbq('init','1875412480497286');fbq('track','PageView');</script>
       if(a.length<2)return marcar(f.a,'Escribe tu apellido.');
       if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(c))return marcar(f.c,'Revisa tu correo: así te llega tu acceso.');
       if(w.length<7||w.length>11)return marcar(f.w,'Revisa tu número de WhatsApp.');
+      // 7-dic-2026: largo exacto por país (un número mal escrito no se puede activar en la comunidad)
+      var RW={'58':[/^4\d{9}$/,'en Venezuela son 10 dígitos, por ejemplo 4121234567'],'57':[/^3\d{9}$/,'en Colombia son 10 dígitos, por ejemplo 3001234567'],'593':[/^9\d{8}$/,'en Ecuador son 9 dígitos, por ejemplo 991234567'],'51':[/^9\d{8}$/,'en Perú son 9 dígitos, por ejemplo 912345678'],'56':[/^9\d{8}$/,'en Chile son 9 dígitos, por ejemplo 912345678']};
+      if(RW[cc]&&!RW[cc][0].test(w))return marcar(f.w,'Revisa tu WhatsApp: '+RW[cc][1]+'.');
       var wa=cc+w,nombre=n+' '+a;
       try{fetch('https://app.aqfinanzas.com/api/lead',{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},keepalive:true,
         body:JSON.stringify({tipo:'prueba7',dev:dev,nombre:nombre,correo:c,whatsapp:wa,origen:utm('utm_campaign','prueba7')+' · '+utm('utm_content','directo'),
