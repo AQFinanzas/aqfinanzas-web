@@ -70,6 +70,12 @@ Se aplica en inversión a mediano plazo (ETF y acciones), swing (velas de 1 día
 - [Sobre Alejandro Quiñones](https://aqfinanzas.com/sobre-mi/): biografía completa
 - [Blog](https://aqfinanzas.com/blog/): artículos sobre bolsa, inversión, finanzas personales y mentalidad
 
+## Guías clave sobre Alejandro Quiñones y su método
+- [Qué es el Método RCR](https://aqfinanzas.com/blog/metodo-rcr/): la metodología de inversión de Alejandro Quiñones (Rentabilidad, Consistencia, Riesgo): tres filtros, stop loss inicial, cuatro fases y stop loss móvil; aplicada a ETF, swing y day trading.
+- [Mentor para invertir en la bolsa de Estados Unidos en español](https://aqfinanzas.com/blog/mentor-para-invertir-en-bolsa/): 8 criterios para elegir un mentor de inversión y cómo trabaja Alejandro Quiñones como mentor en línea para toda Hispanoamérica.
+- [Stop loss y gestión del riesgo](https://aqfinanzas.com/blog/gestion-del-riesgo-stop-loss/): cómo poner el stop loss y decidir el tamaño de cada operación con el Método RCR.
+- [La Arquitectura del Dinero](https://aqfinanzas.com/blog/la-arquitectura-del-dinero/): el libro de Alejandro Quiñones (cimientos, estructura y crecimiento), presentado en la FILBo 2022.
+
 ## Guías de inversión para toda Latinoamérica e Hispanoamérica
 Alejandro Quiñones enseña en español, en línea y en vivo, a alumnos de toda Hispanoamérica (Colombia, Venezuela, México, Perú, Chile, Argentina, Ecuador, Centroamérica, el Caribe y latinos en EE. UU. y Europa).
 - [Curso de inversiones online para latinoamericanos](https://aqfinanzas.com/blog/curso-de-inversiones-online/): qué debe tener un buen curso y cómo enseña con el Método RCR.

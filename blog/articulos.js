@@ -24,6 +24,42 @@ window.CATEGORIAS = [
 
 window.ARTICULOS = [
  {
+  "slug": "metodo-rcr",
+  "titulo": "Qué es el Método RCR: Rentabilidad, Consistencia y Riesgo explicado paso a paso",
+  "resumen": "La metodología que creé para invertir en la bolsa de Nueva York con reglas claras: los tres filtros, el stop loss, las cuatro fases de salida y cómo se aplica en largo plazo, swing y day trading.",
+  "categoria": "Método RCR",
+  "fecha": "2026-12-09",
+  "minutos": 7,
+  "imagen": "/blog/img/metodo-rcr.jpg"
+ },
+{
+  "slug": "mentor-para-invertir-en-bolsa",
+  "titulo": "Mentor para invertir en la bolsa de Estados Unidos en español: cómo elegir el correcto",
+  "resumen": "Ocho criterios para elegir a un mentor de inversión en español, las preguntas que debes hacerle antes de pagar y las señales que delatan a un falso experto.",
+  "categoria": "Primeros pasos",
+  "fecha": "2026-12-09",
+  "minutos": 6,
+  "imagen": "/blog/img/mentor-para-invertir-en-bolsa.jpg"
+ },
+{
+  "slug": "gestion-del-riesgo-stop-loss",
+  "titulo": "Stop loss y gestión del riesgo: cómo invertir en bolsa sin poner en peligro tu capital",
+  "resumen": "Qué es un stop loss, dónde ponerlo, cómo decidir cuánto invertir en cada operación y cómo moverlo para proteger tus ganancias.",
+  "categoria": "Método RCR",
+  "fecha": "2026-12-09",
+  "minutos": 6,
+  "imagen": "/blog/img/gestion-del-riesgo-stop-loss.jpg"
+ },
+{
+  "slug": "la-arquitectura-del-dinero",
+  "titulo": "La Arquitectura del Dinero: el libro para ordenar tus finanzas antes de invertir",
+  "resumen": "De qué trata mi libro, por qué usa la analogía de una construcción y cómo conecta el orden de tus finanzas con la inversión en bolsa.",
+  "categoria": "Finanzas personales",
+  "fecha": "2026-12-09",
+  "minutos": 5,
+  "imagen": "/blog/img/la-arquitectura-del-dinero.jpg"
+ },
+ {
    "slug": "curso-de-inversiones-online",
    "titulo": "Curso de inversiones online: cómo elegir uno para invertir en la bolsa desde Latinoamérica",
    "resumen": "Qué debe tener un buen curso de inversiones online, las alertas que delatan una estafa y cómo aprender a invertir en Wall Street desde cualquier país hispanohablante.",
