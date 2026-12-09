@@ -73,14 +73,15 @@ section{scroll-margin-top:72px}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:#000}
 .barra{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:rgba(0,0,0,.96);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px);color:var(--blanco);border-bottom:2px solid var(--naranja);box-shadow:0 10px 30px -14px rgba(0,0,0,.7)}
 .barra .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:68px}
-.barra img{height:40px;width:auto}
+.barra img{height:40px;width:auto;flex-shrink:0}
+.barra .wrap > a{flex-shrink:0}
 .menu{display:flex;gap:clamp(14px,1.6vw,26px);font-size:clamp(.84rem,1vw,.92rem);font-weight:500;white-space:nowrap}
 .menu a{position:relative;text-decoration:none;opacity:.8;padding:6px 2px;display:inline-block;transition:opacity .2s ease,transform .2s ease,color .2s ease}
 .menu a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;border-radius:2px;background:var(--naranja);transform:scaleX(0);transform-origin:center;transition:transform .25s ease}
 .menu a:hover,.menu a:focus-visible{opacity:1;color:var(--blanco);transform:translateY(-1px) scale(1.12);font-weight:700}
 .menu a:hover::after,.menu a:focus-visible::after{transform:scaleX(1)}
-.barra .btn{padding:.8em 1.2em;font-size:.9rem}
-@media (max-width:1060px){.menu{display:none}}
+.barra .btn{padding:.8em 1.2em;font-size:.9rem;white-space:nowrap;flex-shrink:0}
+@media (max-width:1180px){.menu{display:none}}
 
 /* Portada */
 .portada{position:relative;background:radial-gradient(120% 90% at 85% 10%,#1a2a9e 0%,var(--marino) 42%,var(--noche) 100%);color:var(--blanco);overflow:hidden}
@@ -561,17 +562,13 @@ fbq('track','PageView');
     <a href="#inicio" aria-label="AQ Finanzas, inicio"><img src="img/logo-aq-blanco.webp" alt="AQ Finanzas · Alejandro Quiñones" width="480" height="363"></a>
     <nav class="menu" aria-label="Secciones">
       <a href="#sobre-mi">Sobre mí</a>
-      <a href="#medios">Medios</a>
-      <a href="#conferencias">Conferencias</a>
       <a href="#metodo">Método RCR</a>
-      <a href="#simulador">Tu meta</a>
       <a href="#prueba-7-dias">7 días gratis</a>
-      <a href="#podcast">Podcast</a>
-      <a href="#plan-90">Plan 90 Días</a>
-      <a href="#hijos-prosperos">Hijos Prósperos</a>
-      <a href="/blog/">Blog</a>
       <a href="#alumnos">Alumnos</a>
-      <a href="#preguntas">Preguntas</a>
+      <a href="#medios">Medios</a>
+      <a href="#podcast">Podcast</a>
+      <a href="/blog/">Blog</a>
+      <a href="#hijos-prosperos">Hijos Prósperos</a>
     </nav>
     <button class="btn btn-primario" type="button" data-agendar="barra">¿Cómo te puedo ayudar?</button>
   </div>
@@ -588,11 +585,11 @@ fbq('track','PageView');
       <h1 id="t-portada">Invierte en la bolsa de Nueva York con método, <span class="clave">no con emoción</span></h1>
       <p class="sub">Soy <strong>Alejandro Quiñones</strong>. Hace más de 15 años ayudo a personas como tú a construir su patrimonio con reglas claras: Rentabilidad, Consistencia y Riesgo.</p>
       <div class="acciones">
-        <button class="btn btn-primario" type="button" data-agendar="portada">
-          ¿Cómo te puedo ayudar?
+        <a class="btn btn-primario" href="/7dias?utm_source=web&amp;utm_medium=home&amp;utm_campaign=prueba7" data-app="portada">
+          Empieza tus 7 días gratis
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-        </button>
-        <a class="btn btn-secundario" href="#sobre-mi">Conoce mi historia</a>
+        </a>
+        <button class="btn btn-secundario" type="button" data-agendar="portada">¿Cómo te puedo ayudar?</button>
       </div>
     </div>
     <div class="portada-foto">
@@ -600,7 +597,6 @@ fbq('track','PageView');
     </div>
   </div>
 </section>
-
 
 <!-- CINTILLO DE MEDIOS -->
 <section class="cintillo" aria-label="Medios que me han invitado como experto financiero">
@@ -643,39 +639,6 @@ fbq('track','PageView');
   </div>
 </section>
 
-<!-- MEDIOS -->
-<section class="bloque medios" id="medios" aria-labelledby="t-medios">
-  <div class="wrap">
-    <span class="eyebrow">En los medios</span>
-    <h2 class="titulo-seccion" id="t-medios">Me invitan como experto financiero en televisión, radio y prensa</h2>
-    <p class="intro">Explico la economía y las inversiones en lenguaje sencillo, para que cualquier persona entienda qué pasa con su dinero.</p>
-    <div class="paises"><span>Colombia</span><span>Estados Unidos</span><span>Panamá</span><span>Venezuela</span></div>
-    <div class="videos" style="margin-top:40px">
-      <div class="video"><button type="button" class="con-mini" data-vimeo="927697221" aria-label="Ver entrevista: tasas de interés, qué hacer con tu dinero" style="--fondo:url('img/miniatura-entrevista-1.jpg')"><span class="play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></button></div>
-      <div class="video"><button type="button" class="con-mini" data-vimeo="927695394" aria-label="Ver entrevista en vivo: invertir con método, no con emoción" style="--fondo:url('img/miniatura-entrevista-2.jpg')"><span class="play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></button></div>
-    </div>
-    <h3 style="margin-top:44px;color:#fff;font-size:1.25rem">Lo que publicaron sobre mí</h3>
-    <ul class="prensa"><li><a href="https://www.bloomberglinea.com/2022/09/18/como-mejorar-sus-finanzas-personales-7-pasos-para-tener-exito/" target="_blank" rel="noopener"><span class="pm">Bloomberg Línea · 2022</span><span class="pt">¿Cómo mejorar sus finanzas personales? 7 pasos para tener éxito</span><span class="pv">Leer la nota ↗</span></a></li><li><a href="https://www.bloomberglinea.com/2022/10/30/finanzas-personales-como-crear-un-portafolio-de-inversiones-a-la-medida/" target="_blank" rel="noopener"><span class="pm">Bloomberg Línea · 2022</span><span class="pt">Finanzas personales: ¿cómo crear un portafolio de inversiones a la medida?</span><span class="pv">Leer la nota ↗</span></a></li><li><a href="https://www.valoraanalitik.com/consejos-para-mejorar-con-exito-sus-finanzas-personales/" target="_blank" rel="noopener"><span class="pm">Valora Analitik · 2022</span><span class="pt">Siete consejos para mejorar con éxito sus finanzas personales</span><span class="pv">Leer la nota ↗</span></a></li><li><a href="https://www.valoraanalitik.com/solo-el-18-de-los-colombianos-tiene-una-pension-completa-en-2023-por-que/" target="_blank" rel="noopener"><span class="pm">Valora Analitik · 2023</span><span class="pt">Solo el 18 % de los colombianos tiene una pensión completa en 2023, ¿por qué?</span><span class="pv">Leer la nota ↗</span></a></li><li><a href="https://www.pulzo.com/economia/siete-consejos-mejorar-con-exitos-sus-finanzas-personales-PP1902510A" target="_blank" rel="noopener"><span class="pm">Pulzo</span><span class="pt">Siete consejos para mejorar con éxito sus finanzas personales</span><span class="pv">Leer la nota ↗</span></a></li><li><a href="https://actualicese.com/recomendaciones-para-mejorar-tus-finanzas-personales/" target="_blank" rel="noopener"><span class="pm">Actualícese</span><span class="pt">Finanzas personales: consejos para mejorarlas con un manejo sensato y consciente</span><span class="pv">Leer la nota ↗</span></a></li><li><a href="https://actualicese.com/conferencia-como-organizar-el-dinero-para-tener-un-buen-manejo-de-las-finanzas-personales/" target="_blank" rel="noopener"><span class="pm">Actualícese</span><span class="pt">Conferencia: cómo organizar el dinero para un buen manejo de las finanzas personales</span><span class="pv">Leer la nota ↗</span></a></li><li><a href="https://occidente.co/empresario/como-mejorar-sus-finanzas-personales/" target="_blank" rel="noopener"><span class="pm">Occidente</span><span class="pt">¿Cómo mejorar sus finanzas personales? 7 pasos para tener éxito</span><span class="pv">Leer la nota ↗</span></a></li><li><a href="https://bogota.gov.co/que-hacer/cultura/arquitectura-del-dinero-filbo-2022" target="_blank" rel="noopener"><span class="pm">Alcaldía de Bogotá · FILBo 2022</span><span class="pt">La Arquitectura del Dinero en la Feria Internacional del Libro de Bogotá</span><span class="pv">Leer la nota ↗</span></a></li><li><a href="https://www.tendencia.com/2017/las-claves-la-inteligencia-financiera-alejandro-quinones/" target="_blank" rel="noopener"><span class="pm">Tendencia · 2017</span><span class="pt">Las claves de la inteligencia financiera de Alejandro Quiñones</span><span class="pv">Leer la nota ↗</span></a></li></ul>
-  </div>
-</section>
-
-<!-- CONFERENCIAS -->
-<section class="bloque conferencias" id="conferencias" aria-labelledby="t-conf">
-  <div class="wrap">
-    <div>
-      <span class="eyebrow">Conferencias y talleres</span>
-      <h2 class="titulo-seccion" id="t-conf">Más de 37 mil personas en salas de varios países</h2>
-      <p class="intro">Llevo la educación financiera a empresas, universidades y eventos. Hablo de ahorro, inversión y de cómo construir patrimonio en familia.</p>
-    </div>
-    <div class="carrusel" aria-roledescription="carrusel" aria-label="Fotos de conferencias y talleres">
-      <ul class="slides" id="slides" tabindex="0"><li class="slide portada-car"><img src="img/evento-02.jpg" alt="Foto con los asistentes al terminar una conferencia" loading="lazy" width="1280" height="720"><div class="marco"><span class="eyebrow">Galería</span><b>Mis conferencias presenciales</b><small>Usa las flechas para ver las fotos →</small></div></li><li class="slide"><img src="img/evento-01.jpg" alt="Auditorio lleno durante una conferencia" loading="lazy" width="1280" height="720"></li><li class="slide"><img src="img/evento-03.jpg" alt="Conferencia en teatro: ¿Por qué enseño educación financiera?" loading="lazy" width="1280" height="720"></li><li class="slide"><img src="img/evento-04.jpg" alt="Conferencia en sala de eventos" loading="lazy" width="1280" height="720"></li><li class="slide"><img src="img/evento-05.jpg" alt="Charla magistral frente al público" loading="lazy" width="1280" height="720"></li><li class="slide"><img src="img/evento-06.jpg" alt="Conferencia en Click" loading="lazy" width="1280" height="720"></li><li class="slide"><img src="img/evento-07.jpg" alt="Taller en auditorio" loading="lazy" width="1280" height="720"></li><li class="slide"><img src="img/evento-08.jpg" alt="Foto grupal con el público" loading="lazy" width="1280" height="720"></li><li class="slide"><img src="img/evento-09.jpg" alt="Asistentes en un taller de finanzas" loading="lazy" width="1280" height="720"></li><li class="slide"><img src="img/evento-10.jpg" alt="Sala completa en una conferencia" loading="lazy" width="1280" height="720"></li><li class="slide"><img src="img/evento-11.jpg" alt="Conferencia en sala de cine" loading="lazy" width="1280" height="720"></li><li class="slide"><img src="img/evento-12.jpg" alt="Alejandro en el escenario" loading="lazy" width="1280" height="720"></li><li class="slide"><img src="img/evento-13.jpg" alt="Alejandro con micrófono en un evento" loading="lazy" width="1280" height="720"></li><li class="slide"><img src="img/evento-14.jpg" alt="Alejandro en el escenario, traje y corbata roja" loading="lazy" width="1280" height="720"></li></ul>
-      <button type="button" class="nav-car prev" aria-label="Foto anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
-      <button type="button" class="nav-car next" aria-label="Foto siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
-      <p class="contador" aria-live="polite"><span id="car-n">1</span> / 14</p>
-    </div>
-  </div>
-</section>
-
 <!-- MÉTODO RCR -->
 <section class="bloque metodo" id="metodo" aria-labelledby="t-metodo">
   <div class="wrap">
@@ -704,7 +667,6 @@ fbq('track','PageView');
     </div>
   </div>
 </section>
-
 
 <!-- SIMULADOR -->
 <section class="bloque simulador" id="simulador" aria-labelledby="t-sim">
@@ -752,7 +714,6 @@ fbq('track','PageView');
   </div>
 </section>
 
-
 <!-- PRUEBA 7 DÍAS · APP EXCEDENTE (9-dic-2026: reemplaza la app AQ Finanzas) -->
 <section class="bloque app" id="prueba-7-dias" aria-labelledby="t-app">
   <div class="wrap">
@@ -789,79 +750,6 @@ fbq('track','PageView');
         </div>
       </div>
       <span class="app-chip"><span>●</span> 7 días gratis</span>
-    </div>
-  </div>
-</section>
-
-<!-- PLAN 90 DÍAS -->
-<section class="bloque p90" id="plan-90" aria-labelledby="t-p90">
-  <div class="wrap">
-    <div class="p90-img"><img src="img/oferta/v2/app.jpg" alt="App Excedente del Plan 90 Días: lecciones cortas con la voz de Alejandro Quiñones" loading="lazy" width="1200" height="898"></div>
-    <div>
-      <span class="eyebrow">Plan 90 Días · Excedente</span>
-      <h2 class="titulo-seccion" id="t-p90">De cero a invertir en la bolsa de Nueva York <span class="clave">en 90 días</span></h2>
-      <p class="intro">Eliges tu camino: day trading, patrimonio a mediano y largo plazo, o los dos. Aprendes con la App Excedente y practicas en cuenta demo con el mercado real, conmigo a tu lado.</p>
-      <ul class="p90-lista">
-        <li><span><b>App Excedente</b> con lecciones cortas y mi voz</span></li>
-        <li><span><b>Clases en vivo</b> con el mercado abierto y copiloto con IA</span></li>
-        <li><span><b>De regalo:</b> mi libro y acceso para tu hijo</span></li>
-      </ul>
-      <div class="acciones">
-        <a class="btn btn-primario" href="/7dias?utm_source=web&amp;utm_medium=home&amp;utm_campaign=prueba7" data-app="p90">Pruébalo 7 días gratis</a>
-      </div>
-      <p class="p90-nota">Contenido educativo. Invertir conlleva riesgo; las prácticas se hacen en cuenta demo.</p>
-    </div>
-  </div>
-</section>
-
-<!-- HIJOS PRÓSPEROS -->
-<section class="bloque hp" id="hijos-prosperos" aria-labelledby="t-hp">
-  <div class="wrap">
-    <div class="hp-movil">
-      <img src="img/app-hp-mockup.webp" alt="Mapa de lecciones de la app Hijos Prósperos con Bruno, la mascota" loading="lazy" width="383" height="796">
-      <span class="hp-chip"><span>●</span> Niños y jóvenes</span>
-    </div>
-    <div>
-      <img class="hp-logo" src="img/logo-hp.png" alt="Hijos Prósperos" width="421" height="281" loading="lazy">
-      <span class="eyebrow">Hijos Prósperos · Para toda la familia</span>
-      <h2 class="titulo-seccion" id="t-hp">La primera app de educación financiera <span class="clave">de América Latina</span></h2>
-      <p class="intro">Creé Hijos Prósperos para que tus hijos aprendan a manejar el dinero desde pequeños, jugando. Lecciones cortas con mi voz, retos y premios, en una versión para niños de 8 a 12 años y otra para jóvenes de 13 a 17.</p>
-      <ol class="hp-pasos">
-        <li><span><b>Aprenden jugando</b> con Bruno: lecciones animadas, monedas, logros y certificado.</span></li>
-        <li><span><b>Las 7 piezas del dinero</b>: mentalidad, ahorro, gastos, deudas, ingresos, activos y su primera inversión.</span></li>
-        <li><span><b>Practican con situaciones reales</b>, como ir al mercado y decidir qué comprar.</span></li>
-        <li><span><b>Tú ves su avance</b>: cada domingo te llega un correo con lo que aprendieron y temas para conversar en casa.</span></li>
-      </ol>
-      <div class="acciones">
-        <!-- 11-nov-2026: deshabilitados mientras Alejandro hace cambios en Hijos Prósperos. Para reactivar, volver a <a href="https://padres.hijosprosperos.com/?utm_source=aqfinanzas&amp;utm_medium=web&amp;utm_campaign=bloque_hp&amp;utm_content=ninos"> (y jovenes) --><span class="btn opcion" aria-disabled="true" style="opacity:.5;cursor:not-allowed;pointer-events:none" data-hp-off="ninos">
-          App para niños (8–12)
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-        </span>
-        <span class="btn opcion" aria-disabled="true" style="opacity:.5;cursor:not-allowed;pointer-events:none" data-hp-off="jovenes">App para jóvenes (13–17)</span>
-      </div>
-      <p class="hp-nota">Contenido educativo, con lenguaje pensado para cada edad.</p>
-    </div>
-  </div>
-</section>
-
-<!-- PODCAST SEMANAL -->
-<section class="bloque podcast" id="podcast" aria-labelledby="t-podcast">
-  <div class="wrap">
-    <div class="pod-portada"><img src="img/podcast-portada.webp" alt="Portada del podcast La Arquitectura del Dinero de Alejandro Quiñones" loading="lazy" width="800" height="800"></div>
-    <div>
-      <span class="eyebrow">Podcast semanal · Gratis</span>
-      <h2 class="titulo-seccion" id="t-podcast">La Arquitectura del Dinero, <span class="clave">un episodio nuevo cada semana</span></h2>
-      <p class="intro">Tengo un podcast semanal sobre cómo invertir y hacer crecer tu dinero, en español y sin rodeos. Está en todas las plataformas importantes: Spotify, Apple Podcasts y Amazon Music.</p>
-      <div class="pod-plat">
-        <a class="btn opcion" href="https://open.spotify.com/show/4UDpV487hucccgUyE4fyXx" target="_blank" rel="noopener">Spotify</a>
-        <a class="btn opcion" href="https://podcasts.apple.com/us/podcast/la-arquitectura-del-dinero/id6845233131" target="_blank" rel="noopener">Apple Podcasts</a>
-        <a class="btn opcion" href="https://music.amazon.com/podcasts/49f02903-2ad6-49b4-8bf1-960eebcf84c3" target="_blank" rel="noopener">Amazon Music</a>
-      </div>
-      <a class="pod-ep" href="/blog/podcast-aguinaldo-prima-utilidades/">
-        <img src="/blog/img/podcast-aguinaldo-prima-utilidades.jpg" alt="" loading="lazy" width="64" height="64">
-        <span><small>Último episodio</small><b>Aguinaldo, prima o utilidades: qué hacer con el dinero extra de diciembre</b></span>
-      </a>
-      <p class="pod-nota">Sale cada lunes. Síguelo en tu plataforma favorita para no perderte ninguno.</p>
     </div>
   </div>
 </section>
@@ -955,7 +843,6 @@ fbq('track','PageView');
   </div>
 </section>
 
-
 <!-- REELS -->
 <section class="bloque reels" id="reels" aria-labelledby="t-reels">
   <div class="wrap">
@@ -996,7 +883,59 @@ fbq('track','PageView');
   </div>
 </section>
 
+<!-- PLAN 90 DÍAS -->
+<section class="bloque p90" id="plan-90" aria-labelledby="t-p90">
+  <div class="wrap">
+    <div class="p90-img"><img src="img/oferta/v2/app.jpg" alt="App Excedente del Plan 90 Días: lecciones cortas con la voz de Alejandro Quiñones" loading="lazy" width="1200" height="898"></div>
+    <div>
+      <span class="eyebrow">Plan 90 Días · Excedente</span>
+      <h2 class="titulo-seccion" id="t-p90">De cero a invertir en la bolsa de Nueva York <span class="clave">en 90 días</span></h2>
+      <p class="intro">Eliges tu camino: day trading, patrimonio a mediano y largo plazo, o los dos. Aprendes con la App Excedente y practicas en cuenta demo con el mercado real, conmigo a tu lado.</p>
+      <ul class="p90-lista">
+        <li><span><b>App Excedente</b> con lecciones cortas y mi voz</span></li>
+        <li><span><b>Clases en vivo</b> con el mercado abierto y copiloto con IA</span></li>
+        <li><span><b>De regalo:</b> mi libro y acceso para tu hijo</span></li>
+      </ul>
+      <div class="acciones">
+        <a class="btn btn-primario" href="/7dias?utm_source=web&amp;utm_medium=home&amp;utm_campaign=prueba7" data-app="p90">Pruébalo 7 días gratis</a>
+      </div>
+      <p class="p90-nota">Contenido educativo. Invertir conlleva riesgo; las prácticas se hacen en cuenta demo.</p>
+    </div>
+  </div>
+</section>
 
+<!-- MEDIOS -->
+<section class="bloque medios" id="medios" aria-labelledby="t-medios">
+  <div class="wrap">
+    <span class="eyebrow">En los medios</span>
+    <h2 class="titulo-seccion" id="t-medios">Me invitan como experto financiero en televisión, radio y prensa</h2>
+    <p class="intro">Explico la economía y las inversiones en lenguaje sencillo, para que cualquier persona entienda qué pasa con su dinero.</p>
+    <div class="paises"><span>Colombia</span><span>Estados Unidos</span><span>Panamá</span><span>Venezuela</span></div>
+    <div class="videos" style="margin-top:40px">
+      <div class="video"><button type="button" class="con-mini" data-vimeo="927697221" aria-label="Ver entrevista: tasas de interés, qué hacer con tu dinero" style="--fondo:url('img/miniatura-entrevista-1.jpg')"><span class="play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></button></div>
+      <div class="video"><button type="button" class="con-mini" data-vimeo="927695394" aria-label="Ver entrevista en vivo: invertir con método, no con emoción" style="--fondo:url('img/miniatura-entrevista-2.jpg')"><span class="play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></button></div>
+    </div>
+    <h3 style="margin-top:44px;color:#fff;font-size:1.25rem">Lo que publicaron sobre mí</h3>
+    <ul class="prensa"><li><a href="https://www.bloomberglinea.com/2022/09/18/como-mejorar-sus-finanzas-personales-7-pasos-para-tener-exito/" target="_blank" rel="noopener"><span class="pm">Bloomberg Línea · 2022</span><span class="pt">¿Cómo mejorar sus finanzas personales? 7 pasos para tener éxito</span><span class="pv">Leer la nota ↗</span></a></li><li><a href="https://www.bloomberglinea.com/2022/10/30/finanzas-personales-como-crear-un-portafolio-de-inversiones-a-la-medida/" target="_blank" rel="noopener"><span class="pm">Bloomberg Línea · 2022</span><span class="pt">Finanzas personales: ¿cómo crear un portafolio de inversiones a la medida?</span><span class="pv">Leer la nota ↗</span></a></li><li><a href="https://www.valoraanalitik.com/consejos-para-mejorar-con-exito-sus-finanzas-personales/" target="_blank" rel="noopener"><span class="pm">Valora Analitik · 2022</span><span class="pt">Siete consejos para mejorar con éxito sus finanzas personales</span><span class="pv">Leer la nota ↗</span></a></li><li><a href="https://www.valoraanalitik.com/solo-el-18-de-los-colombianos-tiene-una-pension-completa-en-2023-por-que/" target="_blank" rel="noopener"><span class="pm">Valora Analitik · 2023</span><span class="pt">Solo el 18 % de los colombianos tiene una pensión completa en 2023, ¿por qué?</span><span class="pv">Leer la nota ↗</span></a></li><li><a href="https://www.pulzo.com/economia/siete-consejos-mejorar-con-exitos-sus-finanzas-personales-PP1902510A" target="_blank" rel="noopener"><span class="pm">Pulzo</span><span class="pt">Siete consejos para mejorar con éxito sus finanzas personales</span><span class="pv">Leer la nota ↗</span></a></li><li><a href="https://actualicese.com/recomendaciones-para-mejorar-tus-finanzas-personales/" target="_blank" rel="noopener"><span class="pm">Actualícese</span><span class="pt">Finanzas personales: consejos para mejorarlas con un manejo sensato y consciente</span><span class="pv">Leer la nota ↗</span></a></li><li><a href="https://actualicese.com/conferencia-como-organizar-el-dinero-para-tener-un-buen-manejo-de-las-finanzas-personales/" target="_blank" rel="noopener"><span class="pm">Actualícese</span><span class="pt">Conferencia: cómo organizar el dinero para un buen manejo de las finanzas personales</span><span class="pv">Leer la nota ↗</span></a></li><li><a href="https://occidente.co/empresario/como-mejorar-sus-finanzas-personales/" target="_blank" rel="noopener"><span class="pm">Occidente</span><span class="pt">¿Cómo mejorar sus finanzas personales? 7 pasos para tener éxito</span><span class="pv">Leer la nota ↗</span></a></li><li><a href="https://bogota.gov.co/que-hacer/cultura/arquitectura-del-dinero-filbo-2022" target="_blank" rel="noopener"><span class="pm">Alcaldía de Bogotá · FILBo 2022</span><span class="pt">La Arquitectura del Dinero en la Feria Internacional del Libro de Bogotá</span><span class="pv">Leer la nota ↗</span></a></li><li><a href="https://www.tendencia.com/2017/las-claves-la-inteligencia-financiera-alejandro-quinones/" target="_blank" rel="noopener"><span class="pm">Tendencia · 2017</span><span class="pt">Las claves de la inteligencia financiera de Alejandro Quiñones</span><span class="pv">Leer la nota ↗</span></a></li></ul>
+  </div>
+</section>
+
+<!-- CONFERENCIAS -->
+<section class="bloque conferencias" id="conferencias" aria-labelledby="t-conf">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">Conferencias y talleres</span>
+      <h2 class="titulo-seccion" id="t-conf">Más de 37 mil personas en salas de varios países</h2>
+      <p class="intro">Llevo la educación financiera a empresas, universidades y eventos. Hablo de ahorro, inversión y de cómo construir patrimonio en familia.</p>
+    </div>
+    <div class="carrusel" aria-roledescription="carrusel" aria-label="Fotos de conferencias y talleres">
+      <ul class="slides" id="slides" tabindex="0"><li class="slide portada-car"><img src="img/evento-02.jpg" alt="Foto con los asistentes al terminar una conferencia" loading="lazy" width="1280" height="720"><div class="marco"><span class="eyebrow">Galería</span><b>Mis conferencias presenciales</b><small>Usa las flechas para ver las fotos →</small></div></li><li class="slide"><img src="img/evento-01.jpg" alt="Auditorio lleno durante una conferencia" loading="lazy" width="1280" height="720"></li><li class="slide"><img src="img/evento-03.jpg" alt="Conferencia en teatro: ¿Por qué enseño educación financiera?" loading="lazy" width="1280" height="720"></li><li class="slide"><img src="img/evento-04.jpg" alt="Conferencia en sala de eventos" loading="lazy" width="1280" height="720"></li><li class="slide"><img src="img/evento-05.jpg" alt="Charla magistral frente al público" loading="lazy" width="1280" height="720"></li><li class="slide"><img src="img/evento-06.jpg" alt="Conferencia en Click" loading="lazy" width="1280" height="720"></li><li class="slide"><img src="img/evento-07.jpg" alt="Taller en auditorio" loading="lazy" width="1280" height="720"></li><li class="slide"><img src="img/evento-08.jpg" alt="Foto grupal con el público" loading="lazy" width="1280" height="720"></li><li class="slide"><img src="img/evento-09.jpg" alt="Asistentes en un taller de finanzas" loading="lazy" width="1280" height="720"></li><li class="slide"><img src="img/evento-10.jpg" alt="Sala completa en una conferencia" loading="lazy" width="1280" height="720"></li><li class="slide"><img src="img/evento-11.jpg" alt="Conferencia en sala de cine" loading="lazy" width="1280" height="720"></li><li class="slide"><img src="img/evento-12.jpg" alt="Alejandro en el escenario" loading="lazy" width="1280" height="720"></li><li class="slide"><img src="img/evento-13.jpg" alt="Alejandro con micrófono en un evento" loading="lazy" width="1280" height="720"></li><li class="slide"><img src="img/evento-14.jpg" alt="Alejandro en el escenario, traje y corbata roja" loading="lazy" width="1280" height="720"></li></ul>
+      <button type="button" class="nav-car prev" aria-label="Foto anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+      <button type="button" class="nav-car next" aria-label="Foto siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+      <p class="contador" aria-live="polite"><span id="car-n">1</span> / 14</p>
+    </div>
+  </div>
+</section>
 
 <!-- LIBRO -->
 <section class="libro" id="libro" aria-labelledby="t-libro">
@@ -1010,9 +949,29 @@ fbq('track','PageView');
   </div>
 </section>
 
+<!-- PODCAST SEMANAL -->
+<section class="bloque podcast" id="podcast" aria-labelledby="t-podcast">
+  <div class="wrap">
+    <div class="pod-portada"><img src="img/podcast-portada.webp" alt="Portada del podcast La Arquitectura del Dinero de Alejandro Quiñones" loading="lazy" width="800" height="800"></div>
+    <div>
+      <span class="eyebrow">Podcast semanal · Gratis</span>
+      <h2 class="titulo-seccion" id="t-podcast">La Arquitectura del Dinero, <span class="clave">un episodio nuevo cada semana</span></h2>
+      <p class="intro">Tengo un podcast semanal sobre cómo invertir y hacer crecer tu dinero, en español y sin rodeos. Está en todas las plataformas importantes: Spotify, Apple Podcasts y Amazon Music.</p>
+      <div class="pod-plat">
+        <a class="btn opcion" href="https://open.spotify.com/show/4UDpV487hucccgUyE4fyXx" target="_blank" rel="noopener">Spotify</a>
+        <a class="btn opcion" href="https://podcasts.apple.com/us/podcast/la-arquitectura-del-dinero/id6845233131" target="_blank" rel="noopener">Apple Podcasts</a>
+        <a class="btn opcion" href="https://music.amazon.com/podcasts/49f02903-2ad6-49b4-8bf1-960eebcf84c3" target="_blank" rel="noopener">Amazon Music</a>
+      </div>
+      <a class="pod-ep" href="/blog/podcast-aguinaldo-prima-utilidades/">
+        <img src="/blog/img/podcast-aguinaldo-prima-utilidades.jpg" alt="" loading="lazy" width="64" height="64">
+        <span><small>Último episodio</small><b>Aguinaldo, prima o utilidades: qué hacer con el dinero extra de diciembre</b></span>
+      </a>
+      <p class="pod-nota">Sale cada lunes. Síguelo en tu plataforma favorita para no perderte ninguno.</p>
+    </div>
+  </div>
+</section>
 
-
-<!-- PREGUNTAS -->
+<!-- BLOG -->
 <section class="bloque blog-home" id="blog" aria-labelledby="t-blog">
   <style>
   .blog-home .blog-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:34px}
@@ -1037,6 +996,37 @@ fbq('track','PageView');
   </div>
 </section>
 
+<!-- HIJOS PRÓSPEROS -->
+<section class="bloque hp" id="hijos-prosperos" aria-labelledby="t-hp">
+  <div class="wrap">
+    <div class="hp-movil">
+      <img src="img/app-hp-mockup.webp" alt="Mapa de lecciones de la app Hijos Prósperos con Bruno, la mascota" loading="lazy" width="383" height="796">
+      <span class="hp-chip"><span>●</span> Niños y jóvenes</span>
+    </div>
+    <div>
+      <img class="hp-logo" src="img/logo-hp.png" alt="Hijos Prósperos" width="421" height="281" loading="lazy">
+      <span class="eyebrow">Hijos Prósperos · Para toda la familia</span>
+      <h2 class="titulo-seccion" id="t-hp">La primera app de educación financiera <span class="clave">de América Latina</span></h2>
+      <p class="intro">Creé Hijos Prósperos para que tus hijos aprendan a manejar el dinero desde pequeños, jugando. Lecciones cortas con mi voz, retos y premios, en una versión para niños de 8 a 12 años y otra para jóvenes de 13 a 17.</p>
+      <ol class="hp-pasos">
+        <li><span><b>Aprenden jugando</b> con Bruno: lecciones animadas, monedas, logros y certificado.</span></li>
+        <li><span><b>Las 7 piezas del dinero</b>: mentalidad, ahorro, gastos, deudas, ingresos, activos y su primera inversión.</span></li>
+        <li><span><b>Practican con situaciones reales</b>, como ir al mercado y decidir qué comprar.</span></li>
+        <li><span><b>Tú ves su avance</b>: cada domingo te llega un correo con lo que aprendieron y temas para conversar en casa.</span></li>
+      </ol>
+      <div class="acciones">
+        <!-- 11-nov-2026: deshabilitados mientras Alejandro hace cambios en Hijos Prósperos. Para reactivar, volver a <a href="https://padres.hijosprosperos.com/?utm_source=aqfinanzas&amp;utm_medium=web&amp;utm_campaign=bloque_hp&amp;utm_content=ninos"> (y jovenes) --><span class="btn opcion" aria-disabled="true" style="opacity:.5;cursor:not-allowed;pointer-events:none" data-hp-off="ninos">
+          App para niños (8–12)
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </span>
+        <span class="btn opcion" aria-disabled="true" style="opacity:.5;cursor:not-allowed;pointer-events:none" data-hp-off="jovenes">App para jóvenes (13–17)</span>
+      </div>
+      <p class="hp-nota">Contenido educativo, con lenguaje pensado para cada edad.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PREGUNTAS -->
 <section class="bloque preguntas" id="preguntas" aria-labelledby="t-faq">
   <div class="wrap">
     <div>
