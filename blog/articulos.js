@@ -24,6 +24,15 @@ window.CATEGORIAS = [
 
 window.ARTICULOS = [
  {
+  "slug": "podcast-aguinaldo-prima-utilidades",
+  "titulo": "Aguinaldo, prima o utilidades: qué hacer con el dinero extra de diciembre (podcast)",
+  "resumen": "Episodio 1 de mi podcast La Arquitectura del Dinero: una regla de cuatro partes para que el dinero extra de fin de año no se esfume. Con transcripción completa.",
+  "categoria": "Finanzas personales",
+  "fecha": "2026-12-09",
+  "minutos": 6,
+  "imagen": "/blog/img/podcast-aguinaldo-prima-utilidades.jpg"
+ },
+ {
   "slug": "metodo-rcr",
   "titulo": "Qué es el Método RCR: Rentabilidad, Consistencia y Riesgo explicado paso a paso",
   "resumen": "La metodología que creé para invertir en la bolsa de Nueva York con reglas claras: los tres filtros, el stop loss, las cuatro fases de salida y cómo se aplica en largo plazo, swing y day trading.",
