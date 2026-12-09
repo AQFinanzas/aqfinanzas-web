@@ -165,7 +165,8 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .pilar h3{font-size:1.45rem;margin-top:14px}
 .pilar p{margin-top:10px;color:var(--claro-sobre-oscuro);font-size:.98rem}
 .regla{margin-top:18px;font-family:var(--f-dato);font-weight:700;font-size:.8rem;color:var(--blanco);opacity:.75;border-top:1px dashed rgba(255,255,255,.18);padding-top:14px}
-@media (max-width:860px){.rcr{grid-template-columns:1fr}}
+@media (max-width:860px){.rcr{gap:14px}}
+@media (max-width:640px){.rcr{grid-template-columns:1fr}}
 
 /* Acelerador */
 .acelerador{background:var(--blanco)}
@@ -448,8 +449,8 @@ details p{padding:0 0 20px;color:var(--gris)}
 .app-chip span{color:var(--naranja)}
 
 /* Prueba 7 días · App Excedente (9-dic-2026: reemplaza el bloque de la app AQ Finanzas) */
-.tel{position:relative;display:block;box-sizing:border-box;flex:0 0 auto;width:290px;max-width:100%;aspect-ratio:9/19;background:#0B0C25;border-radius:42px;padding:12px;box-shadow:0 40px 80px -20px rgba(0,0,0,.6),inset 0 0 0 2px #2A2F5A;transform:rotate(-3deg)}
-.tel-pant{height:100%;width:100%;box-sizing:border-box;border-radius:32px;background:linear-gradient(180deg,#0E1050,#05061C);overflow:hidden;padding:30px 16px 16px;display:flex;flex-direction:column;gap:10px;font-family:var(--f-dato)}
+.tel{position:relative;display:block;box-sizing:border-box;flex:0 0 auto;width:290px;max-width:100%;background:#0B0C25;border-radius:42px;padding:12px;box-shadow:0 40px 80px -20px rgba(0,0,0,.6),inset 0 0 0 2px #2A2F5A;transform:rotate(-3deg)}
+.tel-pant{min-height:560px;width:100%;box-sizing:border-box;border-radius:32px;background:linear-gradient(180deg,#0E1050,#05061C);overflow:hidden;padding:30px 16px 16px;display:flex;flex-direction:column;gap:10px;font-family:var(--f-dato)}
 .tel-ban{background:linear-gradient(135deg,#C9823F,#8A4E1C);color:#fff;border-radius:14px;padding:10px 12px;font-weight:800;font-size:.8rem;display:flex;justify-content:space-between;align-items:center}
 .tel-ban small{font-weight:600;opacity:.9}
 .tel-h{color:#fff;font-weight:800;font-size:1rem;margin:4px 2px 0}
@@ -461,6 +462,17 @@ details p{padding:0 0 20px;color:var(--gris)}
 .p7-sigue{margin-top:26px;border-radius:16px;padding:16px 18px;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);color:#E6E9F7;font-size:.98rem;line-height:1.5;max-width:560px}
 .p7-sigue b{color:#fff}
 .p7-sigue span{display:block;font-family:var(--f-dato);font-weight:700;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:#FFB08A;margin-bottom:6px}
+
+/* Celular: notas de prensa plegadas y botones del podcast parejos (9-dic-2026) */
+.prensa-mas{display:none}
+@media (max-width:640px){
+  .prensa:not(.abierta) li:nth-child(n+5){display:none}
+  .prensa-mas{display:inline-flex;margin-top:16px;color:#fff}
+  .pod-plat .btn.opcion{flex:1 1 auto}
+  .tel-pant{min-height:0;padding-bottom:22px}
+  .tel-u:nth-of-type(7){display:none}
+  .app-movil .app-chip{top:auto;bottom:4%;right:4%}
+}
 /* Podcast semanal */
 .podcast{background:#FBF8F2}
 .podcast .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px;align-items:center}
@@ -900,6 +912,7 @@ fbq('track','PageView');
     </div>
     <h3 style="margin-top:44px;color:#fff;font-size:1.25rem">Lo que publicaron sobre mí</h3>
     <ul class="prensa"><li><a href="https://www.bloomberglinea.com/2022/09/18/como-mejorar-sus-finanzas-personales-7-pasos-para-tener-exito/" target="_blank" rel="noopener"><span class="pm">Bloomberg Línea · 2022</span><span class="pt">¿Cómo mejorar sus finanzas personales? 7 pasos para tener éxito</span><span class="pv">Leer la nota ↗</span></a></li><li><a href="https://www.bloomberglinea.com/2022/10/30/finanzas-personales-como-crear-un-portafolio-de-inversiones-a-la-medida/" target="_blank" rel="noopener"><span class="pm">Bloomberg Línea · 2022</span><span class="pt">Finanzas personales: ¿cómo crear un portafolio de inversiones a la medida?</span><span class="pv">Leer la nota ↗</span></a></li><li><a href="https://www.valoraanalitik.com/consejos-para-mejorar-con-exito-sus-finanzas-personales/" target="_blank" rel="noopener"><span class="pm">Valora Analitik · 2022</span><span class="pt">Siete consejos para mejorar con éxito sus finanzas personales</span><span class="pv">Leer la nota ↗</span></a></li><li><a href="https://www.valoraanalitik.com/solo-el-18-de-los-colombianos-tiene-una-pension-completa-en-2023-por-que/" target="_blank" rel="noopener"><span class="pm">Valora Analitik · 2023</span><span class="pt">Solo el 18 % de los colombianos tiene una pensión completa en 2023, ¿por qué?</span><span class="pv">Leer la nota ↗</span></a></li><li><a href="https://www.pulzo.com/economia/siete-consejos-mejorar-con-exitos-sus-finanzas-personales-PP1902510A" target="_blank" rel="noopener"><span class="pm">Pulzo</span><span class="pt">Siete consejos para mejorar con éxito sus finanzas personales</span><span class="pv">Leer la nota ↗</span></a></li><li><a href="https://actualicese.com/recomendaciones-para-mejorar-tus-finanzas-personales/" target="_blank" rel="noopener"><span class="pm">Actualícese</span><span class="pt">Finanzas personales: consejos para mejorarlas con un manejo sensato y consciente</span><span class="pv">Leer la nota ↗</span></a></li><li><a href="https://actualicese.com/conferencia-como-organizar-el-dinero-para-tener-un-buen-manejo-de-las-finanzas-personales/" target="_blank" rel="noopener"><span class="pm">Actualícese</span><span class="pt">Conferencia: cómo organizar el dinero para un buen manejo de las finanzas personales</span><span class="pv">Leer la nota ↗</span></a></li><li><a href="https://occidente.co/empresario/como-mejorar-sus-finanzas-personales/" target="_blank" rel="noopener"><span class="pm">Occidente</span><span class="pt">¿Cómo mejorar sus finanzas personales? 7 pasos para tener éxito</span><span class="pv">Leer la nota ↗</span></a></li><li><a href="https://bogota.gov.co/que-hacer/cultura/arquitectura-del-dinero-filbo-2022" target="_blank" rel="noopener"><span class="pm">Alcaldía de Bogotá · FILBo 2022</span><span class="pt">La Arquitectura del Dinero en la Feria Internacional del Libro de Bogotá</span><span class="pv">Leer la nota ↗</span></a></li><li><a href="https://www.tendencia.com/2017/las-claves-la-inteligencia-financiera-alejandro-quinones/" target="_blank" rel="noopener"><span class="pm">Tendencia · 2017</span><span class="pt">Las claves de la inteligencia financiera de Alejandro Quiñones</span><span class="pv">Leer la nota ↗</span></a></li></ul>
+    <button class="btn opcion prensa-mas" type="button" onclick="this.previousElementSibling.classList.add('abierta');this.remove()">Ver todas las notas</button>
   </div>
 </section>
 
@@ -965,7 +978,8 @@ fbq('track','PageView');
   .blog-card span{font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#F04A03}
   .blog-card h3{font-size:1.08rem;line-height:1.25;margin-top:8px;color:#01005A}
   .blog-home .blog-cta{margin-top:30px;text-align:center}
-  @media (max-width:900px){.blog-home .blog-grid{grid-template-columns:1fr}}
+  @media (max-width:900px){.blog-home .blog-grid{gap:14px}}
+  @media (max-width:640px){.blog-home .blog-grid{grid-template-columns:1fr}}
   </style>
   <div class="wrap">
     <span class="eyebrow">Blog</span>
