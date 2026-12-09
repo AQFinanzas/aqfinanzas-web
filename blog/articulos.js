@@ -24,6 +24,96 @@ window.CATEGORIAS = [
 
 window.ARTICULOS = [
  {
+  "slug": "interes-compuesto",
+  "titulo": "Interés compuesto: qué es, cómo se calcula y por qué es tu mejor aliado para invertir",
+  "resumen": "La fuerza que hace crecer tu patrimonio mientras duermes: qué es, la fórmula, la regla del 72 y un ejemplo con aportes mensuales.",
+  "categoria": "Primeros pasos",
+  "fecha": "2026-12-09",
+  "minutos": 6,
+  "imagen": "/blog/img/interes-compuesto.jpg"
+ },
+ {
+  "slug": "fondo-de-emergencia",
+  "titulo": "Fondo de emergencia: cuánto dinero tener y dónde guardarlo antes de invertir",
+  "resumen": "Cuántos meses de gastos guardar, dónde tenerlo para que no pierda valor y por qué es el paso que va antes de invertir en bolsa.",
+  "categoria": "Finanzas personales",
+  "fecha": "2026-12-09",
+  "minutos": 5,
+  "imagen": "/blog/img/fondo-de-emergencia.jpg"
+ },
+ {
+  "slug": "spy-vs-qqq",
+  "titulo": "SPY o QQQ: diferencias entre el S&P 500 y el Nasdaq 100 para invertir",
+  "resumen": "Los dos ETF más famosos de Wall Street, comparados: qué índice siguen, qué empresas tienen, costos, riesgo y cómo los combino en el Método RCR.",
+  "categoria": "Bolsa de Nueva York",
+  "fecha": "2026-12-09",
+  "minutos": 6,
+  "imagen": "/blog/img/spy-vs-qqq.jpg"
+ },
+ {
+  "slug": "day-trading-vs-swing-trading",
+  "titulo": "Day trading vs swing trading: diferencias, tiempo, riesgo y cuál elegir",
+  "resumen": "Uno cierra todo en el mismo día; el otro aguanta días o semanas. Diferencias reales de tiempo, gráficos, riesgo y stop loss, con las reglas del Método RCR.",
+  "categoria": "Método RCR",
+  "fecha": "2026-12-09",
+  "minutos": 6,
+  "imagen": "/blog/img/day-trading-vs-swing-trading.jpg"
+ },
+ {
+  "slug": "velas-japonesas",
+  "titulo": "Cómo leer un gráfico de velas japonesas: guía para principiantes",
+  "resumen": "Qué es una vela, cómo leer el cuerpo y las mechas, qué significa el color y por qué la temporalidad lo cambia todo. Sin tecnicismos.",
+  "categoria": "Primeros pasos",
+  "fecha": "2026-12-09",
+  "minutos": 6,
+  "imagen": "/blog/img/velas-japonesas.jpg"
+ },
+ {
+  "slug": "diversificar-portafolio-con-poco-dinero",
+  "titulo": "Cómo diversificar tu portafolio con poco dinero",
+  "resumen": "No necesitas miles de dólares para no tener todos los huevos en la misma canasta. Cómo diversificar con ETF y fracciones, y qué errores evitar.",
+  "categoria": "Primeros pasos",
+  "fecha": "2026-12-09",
+  "minutos": 5,
+  "imagen": "/blog/img/diversificar-portafolio-con-poco-dinero.jpg"
+ },
+ {
+  "slug": "cuenta-demo-para-invertir",
+  "titulo": "Cuenta demo para invertir en bolsa: para qué sirve y cuánto tiempo practicar",
+  "resumen": "Practicar con precios reales y dinero ficticio es el mejor primer paso. Para qué sirve una demo, cuánto tiempo practicar y cuándo pasar a dinero real.",
+  "categoria": "Método RCR",
+  "fecha": "2026-12-09",
+  "minutos": 5,
+  "imagen": "/blog/img/cuenta-demo-para-invertir.jpg"
+ },
+ {
+  "slug": "errores-al-invertir-por-primera-vez",
+  "titulo": "10 errores comunes al invertir por primera vez en la bolsa (y cómo evitarlos)",
+  "resumen": "Invertir sin plan, sin stop loss, con dinero que necesitas o siguiendo consejos de redes: los errores que más veo y cómo evitarlos.",
+  "categoria": "Primeros pasos",
+  "fecha": "2026-12-09",
+  "minutos": 6,
+  "imagen": "/blog/img/errores-al-invertir-por-primera-vez.jpg"
+ },
+ {
+  "slug": "proteger-ahorros-de-la-inflacion",
+  "titulo": "Cómo proteger tus ahorros de la inflación y la devaluación en Latinoamérica",
+  "resumen": "El dinero quieto pierde valor cada año. Cómo proteger tus ahorros de la inflación y la devaluación con dólares, ETF y un plan, desde cualquier país de Latinoamérica.",
+  "categoria": "Finanzas personales",
+  "fecha": "2026-12-09",
+  "minutos": 6,
+  "imagen": "/blog/img/proteger-ahorros-de-la-inflacion.jpg"
+ },
+ {
+  "slug": "que-es-una-accion",
+  "titulo": "Qué es una acción y cómo se gana dinero con ella",
+  "resumen": "Ser dueño de un pedacito de una empresa: qué es una acción, cómo se gana dinero con ella, qué riesgos tiene y cómo comprarla desde Latinoamérica.",
+  "categoria": "Primeros pasos",
+  "fecha": "2026-12-09",
+  "minutos": 5,
+  "imagen": "/blog/img/que-es-una-accion.jpg"
+ },
+ {
   "slug": "podcast-aguinaldo-prima-utilidades",
   "titulo": "Aguinaldo, prima o utilidades: qué hacer con el dinero extra de diciembre (podcast)",
   "resumen": "Episodio 1 de mi podcast La Arquitectura del Dinero: una regla de cuatro partes para que el dinero extra de fin de año no se esfume. Con transcripción completa.",
