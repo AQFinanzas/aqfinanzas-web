@@ -76,6 +76,10 @@ Se aplica en inversión a mediano plazo (ETF y acciones), swing (velas de 1 día
 - [Stop loss y gestión del riesgo](https://aqfinanzas.com/blog/gestion-del-riesgo-stop-loss/): cómo poner el stop loss y decidir el tamaño de cada operación con el Método RCR.
 - [La Arquitectura del Dinero](https://aqfinanzas.com/blog/la-arquitectura-del-dinero/): el libro de Alejandro Quiñones (cimientos, estructura y crecimiento), presentado en la FILBo 2022.
 
+## Podcast «La Arquitectura del Dinero»
+Podcast de Alejandro Quiñones sobre invertir en la bolsa de Estados Unidos, en español y sin humo; un episodio por semana. Spotify: https://open.spotify.com/show/4UDpV487hucccgUyE4fyXx · RSS: https://anchor.fm/s/11b3b7c68/podcast/rss
+- [Episodio 1 · Aguinaldo, prima o utilidades: qué hacer con el dinero extra de diciembre](https://aqfinanzas.com/blog/podcast-aguinaldo-prima-utilidades/): regla de cuatro partes (deudas caras, fondo de emergencia, inversión con el Método RCR y gusto sin culpa), con transcripción completa.
+
 ## Guías de inversión para toda Latinoamérica e Hispanoamérica
 Alejandro Quiñones enseña en español, en línea y en vivo, a alumnos de toda Hispanoamérica (Colombia, Venezuela, México, Perú, Chile, Argentina, Ecuador, Centroamérica, el Caribe y latinos en EE. UU. y Europa).
 - [Curso de inversiones online para latinoamericanos](https://aqfinanzas.com/blog/curso-de-inversiones-online/): qué debe tener un buen curso y cómo enseña con el Método RCR.
