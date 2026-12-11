@@ -12,7 +12,7 @@
 <script>
 !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
 fbq('init','1875412480497286');fbq('track','PageView');
-fbq('track','InitiateCheckout',{value:167,currency:'USD',content_name:'Plan 90 Dias Excedente'});
+fbq('track','InitiateCheckout',{value:247,currency:'USD',content_name:'Plan 90 Dias Excedente'});
 </script>
 <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1875412480497286&ev=PageView&noscript=1"/></noscript>
 <style>
@@ -108,7 +108,7 @@ document.addEventListener("click",function(e){var a=e.target.closest("a,button")
     <h1>Plan 90 Días Excedente</h1>
     <p class="sub">App Excedente, copiloto con IA, clases en vivo y comunidad, con 2 accesos gratis para tus hijos.</p>
     <div class="price">
-      <div class="k" style="margin-bottom:4px">Valor <s>US$397</s></div><div class="usd"><span id="precioTop">$167</span> <small>USD</small></div><div class="k">o 3 pagos de US$67</div>
+      <div class="k" style="margin-bottom:4px">Valor <s>US$397</s></div><div class="usd"><span id="precioTop">$247</span> <small>USD</small></div><div class="k">o 3 pagos de US$97</div>
       <div class="bs" id="bsLine"></div>
       <div class="chips">
         <span class="chip">📱 App Excedente</span>
@@ -139,8 +139,8 @@ document.addEventListener("click",function(e){var a=e.target.closest("a,button")
   <section id="arma">
     <h2>1. ¿Cómo vas a pagar?</h2>
     <div class="opc" id="forma">
-      <button type="button" data-f="contado" class="on">Pago completo<small>US$167 en un solo pago</small></button>
-      <button type="button" data-f="partes">En 3 partes<small>US$67 hoy y 2 pagos más</small></button>
+      <button type="button" data-f="contado" class="on">Pago completo<small>US$247 en un solo pago</small></button>
+      <button type="button" data-f="partes">En 3 partes<small>US$97 hoy y 2 pagos más</small></button>
     </div>
     <div class="solo-webinar">
     <h2 style="margin-top:18px">2. ¿Sumas accesos para más hijos?</h2>
@@ -203,8 +203,8 @@ document.addEventListener("click",function(e){var a=e.target.closest("a,button")
 <script>
 /* ===================== CONFIGURACIÓN (editar aquí) ===================== */
 var CONFIG = {
-  CONTADO: (window.P90?P90.contado:167), CUOTA: (window.P90?P90.cuota:67), CUOTAS: 3, HIJO: 37, // 11-nov-2026: precio según el contador de 48 h (plan90-reloj.js)
-  PRECIO_USD: 167, // se recalcula según lo que elija
+  CONTADO: (window.P90?P90.contado:247), CUOTA: (window.P90?P90.cuota:97), CUOTAS: 3, HIJO: 37, // 11-nov-2026: precio según el contador de 48 h (plan90-reloj.js)
+  PRECIO_USD: 247, // se recalcula según lo que elija
   TASA_BS: 1100,                       // tasa del día en Bs por US$
   CIERRE: '',                          // opcional: fecha de cierre (ej. '2026-10-25T21:00:00-05:00'); vacío = siempre abierta
   WHATSAPP: '573105104847',            // soporte (recibe las capturas)
@@ -235,13 +235,14 @@ var COLORES = {
 /* ====================================================================== */
 
 var $ = function(s){return document.querySelector(s)};
-/* 11-nov-2026: pago de la cuota 2 o 3 (enlace del recordatorio): ?cuota=2|3&monto=67|147 → sin elegir forma ni hijos, monto fijo, sin tarjeta (Hotmart cobra sus cuotas solo) */
-var CUOTA_N = (function(){ var q=new URLSearchParams(location.search), n=+q.get('cuota'), m=+q.get('monto'); return (n===2||n===3) && (m===67||m===147) ? {n:n, m:m} : null; })();
+/* 11-nov-2026: pago de la cuota 2 o 3 (enlace del recordatorio): ?cuota=2|3&monto=67|97|147 → sin elegir forma ni hijos, monto fijo, sin tarjeta (Hotmart cobra sus cuotas solo) */
+var CUOTA_N = (function(){ var q=new URLSearchParams(location.search), n=+q.get('cuota'), m=+q.get('monto'); return (n===2||n===3) && (m===67||m===97||m===147) ? {n:n, m:m} : null; })();
 if (CUOTA_N) { CONFIG.CUOTA = CUOTA_N.m; METODOS = METODOS.filter(function(x){ return x.id !== 'hotmart'; }); }
 
 function fmtBs(n){return 'Bs. '+n.toLocaleString('es-VE',{minimumFractionDigits:2,maximumFractionDigits:2})}
 var FORMA='contado', HIJOS=0, BS=0, PAYPAL=0; // fuera de la ventana del webinar la sección de hijos está oculta y HIJOS queda en 0
 var HOT = {contado:'https://pay.hotmart.com/O108374792Q?off=zujvlt0g', partes:'https://pay.hotmart.com/O108374792Q?off=zb6j76vv', hijo:'https://pay.hotmart.com/O108374919M?off=daj7y7c9'};
+if (window.P90 && !P90.vencido) { HOT.contado = P90.offContado() ? 'https://pay.hotmart.com/O108374792Q?off='+P90.offContado() : P90.waEsp('contado'); HOT.partes = P90.offPartes() ? 'https://pay.hotmart.com/O108374792Q?off='+P90.offPartes() : P90.waEsp('partes'); }
 if (window.P90 && P90.vencido) { // 11-nov-2026: venció el precio de 48 h → ofertas de US$397 / 3 × US$147 (o WhatsApp si aún no existen)
   HOT.contado = P90.OFF.contado2 ? 'https://pay.hotmart.com/O108374792Q?off='+P90.OFF.contado2 : P90.waPrecio('contado');
   HOT.partes = P90.OFF.partes2 ? 'https://pay.hotmart.com/O108374792Q?off='+P90.OFF.partes2 : P90.waPrecio('partes'); }
