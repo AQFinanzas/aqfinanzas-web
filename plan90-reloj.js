@@ -16,7 +16,7 @@
   var OFF = {
     contado: 'zujvlt0g',   // código viejo (US$247): queda como clave interna de los botones
     partes: 'zb6j76vv',    // código viejo (3 × US$97)
-    contado247: '9absa8xg', // 11-dic-2026: oferta Hotmart US$247 contado
+    contado247: '',        // 11-dic-2026: oferta Hotmart US$247 contado (pendiente de crear)
     partes97: '',          // 11-dic-2026: oferta Hotmart 3 × US$97 (pendiente de crear)
     contado2: '28pgkdq6',  // US$397 contado (creada 11-nov-2026)
     partes2: '3lj92rbi'    // 3 × US$147, Pago Inteligente (creada 11-nov-2026)
