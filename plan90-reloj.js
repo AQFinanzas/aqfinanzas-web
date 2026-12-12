@@ -4,7 +4,7 @@
      Plan 90 Días en aqfinanzas.com (90dias, vzla, latam, copias y pago).
    - Se guarda en su navegador (localStorage + cookie), así que si vuelve
      ve el tiempo que le queda, no un contador nuevo.
-   - Mientras corre: US$247 contado o 3 × US$97.
+   - Mientras corre: US$167 contado o 3 × US$67.
    - Al vencer: US$397 contado o 3 × US$147.
    Pruebas: ?reloj=vencido (ver precio vencido sin tocar nada)
             ?reloj=reiniciar (volver a empezar las 24 h en ese navegador)
@@ -14,10 +14,8 @@
   var HORAS = 24;
   // Ofertas de Hotmart del producto 8906272 (checkout O108374792Q)
   var OFF = {
-    contado: 'zujvlt0g',   // código viejo (US$247): queda como clave interna de los botones
-    partes: 'zb6j76vv',    // código viejo (3 × US$97)
-    contado247: '',        // 11-dic-2026: oferta Hotmart US$247 contado (pendiente de crear)
-    partes97: '',          // 11-dic-2026: oferta Hotmart 3 × US$97 (pendiente de crear)
+    contado: 'zujvlt0g',   // US$167
+    partes: 'zb6j76vv',    // 3 × US$67
     contado2: '28pgkdq6',  // US$397 contado (creada 11-nov-2026)
     partes2: '3lj92rbi'    // 3 × US$147, Pago Inteligente (creada 11-nov-2026)
   };
@@ -33,7 +31,7 @@
     try { document.cookie = K + '=' + t + ';max-age=31536000;path=/;SameSite=Lax'; } catch (e) {}
   }
   /* 22-nov-2026: CARRITO ABIERTO SIEMPRE (orden de Alejandro: "abre todo y déjalo así abierto").
-     Vuelve el precio especial de 24 h POR PERSONA desde su primera visita (US$247 / 3 × US$97);
+     Vuelve el precio especial de 24 h POR PERSONA desde su primera visita (US$167 / 3 × US$67);
      al vencer sigue abierto a US$397 / 3 × US$147. (Antes, 18–20 nov: carrito con horario fijo.)
      Pruebas: ?reloj=vencido | ?reloj=reiniciar | ?carrito=antes | cerrado */
   var mq = qs.match(/(?:^|[?&])carrito=(antes|abierto|cerrado)/), FORZ = mq ? mq[1] : '';
@@ -59,10 +57,9 @@
   var P90 = window.P90 = {
     estado: EST, bloqueado: ANTES || CERRADO,
     fin: fin, horas: HORAS, vencido: vencido(), OFF: OFF, WA: WA,
-    contado: vencido() ? 397 : 247, cuota: vencido() ? 147 : 97,
-    offContado: function () { return vencido() ? OFF.contado2 : OFF.contado247; },
-    offPartes: function () { return vencido() ? OFF.partes2 : OFF.partes97; },
-    waEsp: function (forma) { return 'https://wa.me/' + WA + '?text=' + encodeURIComponent('Hola, quiero inscribirme en el Plan 90 Días Excedente' + (forma === 'partes' ? ' en 3 pagos de US$97.' : ' (US$247 de contado).')); },
+    contado: vencido() ? 397 : 167, cuota: vencido() ? 147 : 67,
+    offContado: function () { return vencido() ? OFF.contado2 : OFF.contado; },
+    offPartes: function () { return vencido() ? OFF.partes2 : OFF.partes; },
     waPrecio: function (forma) {
       return 'https://wa.me/' + WA + '?text=' + encodeURIComponent('Hola, quiero inscribirme en el Plan 90 Días Excedente' + (forma === 'partes' ? ' en 3 pagos de US$147.' : ' (US$397 de contado).'));
     }
@@ -106,7 +103,7 @@
   function caja(clase) {
     var d = document.createElement('div'); d.className = 'p90r ' + (clase || '');
     d.innerHTML = (ANTES ? '<div><div class="t">🛒 El carrito abre el viernes 20 de noviembre</div><small>8:00 a. m. Colombia · 9:00 a. m. Venezuela. Abre en:</small></div>'
-      : '<div><div class="t">⏳ Tu precio especial de US$247 termina en</div><small>' + (P7FIN ? 'Cierra a las 12 de la noche de tu día 7. Después sube a US$397.' : 'Después sube a US$397. Este tiempo es solo para ti.') + '</small></div>') +
+      : '<div><div class="t">⏳ Tu precio especial de US$167 termina en</div><small>' + (P7FIN ? 'Cierra a las 12 de la noche de tu día 7. Después sube a US$397.' : 'Después sube a US$397. Este tiempo es solo para ti.') + '</small></div>') +
       '<div class="d">' + (P7FIN ? '<span data-dd>0<i>DÍAS</i></span>' : '') + '<span data-h>00<i>HORAS</i></span><span data-m>00<i>MIN</i></span><span data-s>00<i>SEG</i></span></div>';
     return d;
   }
@@ -132,7 +129,7 @@
     l.forEach(function (t) {
       if (t.parentNode && /^(SCRIPT|STYLE)$/.test(t.parentNode.nodeName)) return;
       var v = t.nodeValue, o = v;
-      v = v.replace(/US\$\s?247\b/g, 'US$397').replace(/US\$\s?97\b/g, 'US$147').replace(/\$247\b/g, '$397');
+      v = v.replace(/US\$\s?167\b/g, 'US$397').replace(/US\$\s?67\b/g, 'US$147').replace(/\$167\b/g, '$397');
       if (v !== o) t.nodeValue = v;
     });
   }
@@ -168,18 +165,12 @@
       var ci = q('.cierre .intro'); if (ci) { var c3 = caja('osc'); ci.insertAdjacentElement('afterend', c3); relojes.push(c3); }
       var fj = q('.fijo'); if (fj) { var f = document.createElement('span'); f.className = 'p90fijo'; fj.insertAdjacentElement('afterbegin', f); relojes.push(f); }
       tic(); setInterval(tic, 1000);
-      qa('a.pagar').forEach(function (a) {
-        var esPartes = a.getAttribute('data-off') === OFF.partes, nuevo = esPartes ? OFF.partes97 : OFF.contado247, h = a.getAttribute('href') || '';
-        if (!/pay\.hotmart\.com/.test(h)) return;
-        if (nuevo) a.href = h.replace('off=' + (esPartes ? OFF.partes : OFF.contado), 'off=' + nuevo);
-        else a.setAttribute('data-wa', P90.waEsp(esPartes ? 'partes' : 'contado')); // Venezuela sigue a su página de pago; otros países → WhatsApp hasta tener la oferta en Hotmart
-      });
       return;
     }
     // Venció: precio normal
     cambiarTextos(document.body);
     qa('.precio-mini .tachado-total').forEach(function (s) { s.style.display = 'none'; });
-    var pm2 = q('.precio-mini'); if (pm2) pm2.insertAdjacentHTML('afterend', '<div class="p90v">El precio especial de US$247 ya terminó.</div>');
+    var pm2 = q('.precio-mini'); if (pm2) pm2.insertAdjacentHTML('afterend', '<div class="p90v">El precio especial de US$167 ya terminó.</div>');
     var tot = q('.total'); if (tot) tot.style.display = 'none'; var np = q('.no-pagas'); if (np) np.style.display = 'none';
     var mo = q('.hoy .monto span'); if (mo) mo.textContent = '397';
     var ah = q('.hoy .ahorro'); if (ah) ah.textContent = 'Un solo pago';
@@ -213,17 +204,11 @@
     if (!P90.vencido) {
       var pr = q('header .price .chips'); if (pr) { var c = caja('cen'); pr.insertAdjacentElement('beforebegin', c); relojes.push(c); }
       tic(); setInterval(tic, 1000);
-      qa('a.pagar').forEach(function (a) {
-        var esPartes = a.getAttribute('data-off') === OFF.partes, nuevo = esPartes ? OFF.partes97 : OFF.contado247, h = a.getAttribute('href') || '';
-        if (!/pay\.hotmart\.com/.test(h)) return;
-        if (nuevo) a.href = h.replace('off=' + (esPartes ? OFF.partes : OFF.contado), 'off=' + nuevo);
-        else { a.href = P90.waEsp(esPartes ? 'partes' : 'contado'); a.target = '_blank'; a.rel = 'noopener'; }
-      });
       return;
     }
     cambiarTextos(document.body);
     qa('header .price s').forEach(function (s) { s.parentNode.style.display = 'none'; });
-    var pr2 = q('header .price .chips'); if (pr2) pr2.insertAdjacentHTML('beforebegin', '<div class="p90v" style="background:rgba(255,255,255,.1);color:#fff">El precio especial de US$247 ya terminó.</div>');
+    var pr2 = q('header .price .chips'); if (pr2) pr2.insertAdjacentHTML('beforebegin', '<div class="p90v" style="background:rgba(255,255,255,.1);color:#fff">El precio especial de US$167 ya terminó.</div>');
     // Los textos que la página vuelve a pintar al elegir forma de pago
     new MutationObserver(function (ms) { ms.forEach(function (m) { m.addedNodes.forEach(function (n) { if (n.nodeType === 1) cambiarTextos(n); }); }); })
       .observe(document.body, { childList: true, subtree: true });
