@@ -10,7 +10,7 @@
    - Para reabrir todo: poner ABIERTO = true.
    ============================================================ */
 (function () {
-  var ABIERTO = false;
+  var ABIERTO = true;
   var s = document.currentScript, k = (s && s.getAttribute('data-k')) || 'p90';
   var DIAS = 7, WA = '573105104847';
   if (ABIERTO) return;
