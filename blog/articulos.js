@@ -114,6 +114,15 @@ window.ARTICULOS = [
   "imagen": "/blog/img/que-es-una-accion.jpg"
  },
  {
+  "slug": "podcast-empezar-a-invertir-con-poco-dinero",
+  "titulo": "¿Cómo empezar a invertir en la bolsa de EE. UU. desde Latinoamérica con poco dinero? (podcast)",
+  "resumen": "Episodio 2 de mi podcast La Arquitectura del Dinero: el orden para empezar a invertir en la bolsa de EE. UU. con poco dinero desde Latinoamérica. Con transcripción completa.",
+  "categoria": "Primeros pasos",
+  "fecha": "2026-12-14",
+  "minutos": 8,
+  "imagen": "/blog/img/podcast-empezar-a-invertir-con-poco-dinero.jpg"
+ },
+ {
   "slug": "podcast-aguinaldo-prima-utilidades",
   "titulo": "Aguinaldo, prima o utilidades: qué hacer con el dinero extra de diciembre (podcast)",
   "resumen": "Episodio 1 de mi podcast La Arquitectura del Dinero: una regla de cuatro partes para que el dinero extra de fin de año no se esfume. Con transcripción completa.",
