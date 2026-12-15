@@ -3,183 +3,184 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Clase en vivo · Construye un patrimonio de $200K · Alejandro Quiñones</title>
+<title>La clase · Cómo construir un patrimonio de US$200.000 · Alejandro Quiñones</title>
 <meta name="robots" content="noindex">
-<meta name="description" content="Clase en vivo y gratuita con Alejandro Quiñones: construye un patrimonio de $200K mínimo, desde cero e incluso con poco capital. Jueves 3 de diciembre.">
-<meta property="og:title" content="Clase en vivo · Construye un patrimonio de $200K mínimo">
-<meta property="og:description" content="Jueves 3 de diciembre · 7:00 p. m. hora Colombia. Agéndala en tu calendario.">
+<meta name="description" content="Clase gratuita con Alejandro Quiñones. Jueves 17 de diciembre, 7:00 p. m. Colombia · 8:00 p. m. Venezuela.">
+<meta property="og:title" content="Clase gratuita · Cómo construir un patrimonio de US$200.000 desde cero">
+<meta property="og:description" content="Jueves 17 de diciembre · 7:00 p. m. Colombia · 8:00 p. m. Venezuela">
 <meta property="og:image" content="https://aqfinanzas.com/img/og.jpg">
-<link rel="icon" href="img/logo-aq-color.webp">
+<link rel="icon" href="/img/logo-aq-color.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap">
 <style>
-:root{--marino:#01005A;--noche:#05061C;--naranja:#F04A03;--naranja-h:#D63F00;--azul:#2A94F8;--claro:#B9C2E8;--r:18px}
-*{box-sizing:border-box}
-html,body{margin:0;overflow-x:clip}
-body{background:radial-gradient(120% 70% at 50% 0%,#0b1290 0%,var(--marino) 45%,var(--noche) 100%);color:#fff;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:17px;line-height:1.55;min-height:100vh}
-img{max-width:100%;display:block}
-h1,h2{margin:0;font-weight:900;letter-spacing:-.03em;line-height:1.05;text-wrap:balance}
+:root{--marino:#01005A;--noche:#05061C;--naranja:#F04A03;--claro:#B9C2E8}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html,body{margin:0}
+body{background:linear-gradient(var(--marino),var(--noche) 70%) no-repeat var(--noche);color:#fff;font:17px/1.5 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh;min-height:100dvh}
+.wrap{max-width:960px;margin:0 auto;padding:18px 16px 40px}
+.top img{height:30px;display:block;margin:0 auto}
+h1{margin:20px auto 0;max-width:20ch;text-align:center;font-weight:900;font-size:clamp(1.55rem,5.4vw,2.5rem);line-height:1.1;letter-spacing:-.025em;text-wrap:balance}
+body.sala h1{max-width:none;font-size:clamp(1.15rem,3.6vw,1.6rem);margin-top:14px}
 p{margin:0}
-.wrap{max-width:560px;margin:0 auto;padding:0 20px}
-.top{display:flex;justify-content:center;padding:18px 0 4px}
-.top img{height:34px}
-.chip{display:inline-flex;align-items:center;gap:8px;background:rgba(240,74,3,.16);border:1px solid rgba(240,74,3,.55);color:#ffd9c7;font-weight:800;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;padding:7px 14px;border-radius:999px}
-.chip i{width:8px;height:8px;border-radius:50%;background:var(--naranja);box-shadow:0 0 0 0 rgba(240,74,3,.7);animation:pulso 1.6s infinite}
-@keyframes pulso{70%{box-shadow:0 0 0 10px rgba(240,74,3,0)}100%{box-shadow:0 0 0 0 rgba(240,74,3,0)}}
-.hero{text-align:center;padding:22px 0 0}
-.hero h1{font-size:clamp(2rem,8.6vw,3rem);margin-top:16px}
-.hero h1 .n{color:var(--naranja)}
-.sub{color:var(--claro);font-size:1.08rem;margin-top:14px}
-.foto{position:relative;margin:22px auto 0;max-width:360px}
-.foto::before{content:"";position:absolute;inset:18% 4% 0;background:radial-gradient(circle at 50% 40%,rgba(42,148,248,.55),transparent 70%);filter:blur(10px)}
-.foto img{position:relative;width:100%;-webkit-mask-image:linear-gradient(#000 78%,transparent);mask-image:linear-gradient(#000 78%,transparent)}
-.firma{position:relative;margin-top:-58px;text-align:center}
-.firma b{display:block;font-size:1.15rem}
-.firma span{color:var(--claro);font-size:.9rem}
-.cuando{margin:24px 0 0;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:var(--r);padding:18px;text-align:center}
-.cuando .dia{font-size:1.35rem;font-weight:900}
-.cuando .hora{color:var(--claro);margin-top:2px}
-.cuando .local{margin-top:8px;font-size:.92rem;color:#fff}
-.cuando .local b{color:var(--naranja)}
-.reloj{display:flex;justify-content:center;gap:10px;margin-top:14px}
-.reloj div{background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.12);border-radius:12px;min-width:66px;padding:8px 6px}
-.reloj b{display:block;font-size:1.5rem;font-variant-numeric:tabular-nums}
-.reloj span{font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--claro)}
-.cta{margin-top:22px;text-align:center}
-.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;font:800 1.12rem/1.2 Inter,sans-serif;padding:1.1em 1.4em;border-radius:999px;border:0;cursor:pointer;text-decoration:none;background:var(--naranja);color:#fff;box-shadow:0 16px 34px -12px rgba(240,74,3,.85);animation:late 2.4s ease-in-out infinite;transition:background .15s}
-.btn:hover{background:var(--naranja-h)}
-.btn svg{width:22px;height:22px;flex:none}
-@keyframes late{0%,100%{transform:scale(1)}50%{transform:scale(1.03)}}
-.alt{display:inline-block;margin-top:12px;color:var(--claro);font-size:.9rem;text-decoration:underline;text-underline-offset:3px}
-.nota{margin-top:10px;font-size:.84rem;color:var(--claro)}
-.bloque{margin-top:40px}
-.bloque h2{font-size:1.55rem;text-align:center}
-.lista{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:12px}
-.lista li{display:flex;gap:12px;align-items:flex-start;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:14px}
-.lista .num{flex:none;width:30px;height:30px;border-radius:50%;background:var(--naranja);display:grid;place-items:center;font-weight:900;font-size:.9rem}
-.lista b{display:block}
-.lista span{color:var(--claro);font-size:.95rem}
-.para{margin-top:16px;color:var(--claro);text-align:center}
-.yo{display:flex;gap:14px;align-items:center;margin-top:18px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:14px}
-.yo img{width:64px;height:64px;border-radius:50%;object-fit:cover;flex:none}
-.yo p{font-size:.95rem;color:#e6e9f8}
-.final{margin:40px 0 0;text-align:center;padding:26px 18px;border-radius:var(--r);background:linear-gradient(160deg,rgba(240,74,3,.22),rgba(42,148,248,.12));border:1px solid rgba(240,74,3,.4)}
-.final h2{font-size:1.5rem}
-.final p{color:var(--claro);margin-top:8px}
-footer{text-align:center;color:#7e86b8;font-size:.78rem;padding:34px 0 40px}
+.cuando{text-align:center;color:var(--claro);margin-top:12px}
+.cuando b{color:#fff}
+.caja{max-width:400px;margin:26px auto 0}
+label{display:block;font-weight:600;margin:14px 0 6px}
+input,select{width:100%;font:inherit;font-size:17px;color:#05061C;background:#fff;border:2px solid transparent;border-radius:12px;padding:13px 14px}
+input:focus,select:focus{outline:none;border-color:var(--naranja)}
+.tel{display:grid;grid-template-columns:118px 1fr;gap:8px}
+.btn{display:block;width:100%;margin-top:20px;font:800 1.1rem/1.2 Inter,sans-serif;text-align:center;text-decoration:none;color:#fff;background:#D63F00;border:0;border-radius:14px;padding:17px;cursor:pointer}
+.btn:hover{background:#b93600}.btn:focus-visible,.ctl button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.btn[disabled]{opacity:.6}
+.error{color:#ffb59a;margin-top:10px;font-weight:600}
+.chico{color:var(--claro);font-size:.85rem;margin-top:12px;text-align:center}
+.reloj{display:flex;justify-content:center;gap:10px;margin:26px 0 18px}
+.reloj div{min-width:72px;text-align:center}
+.reloj b{display:block;font-size:clamp(2.2rem,10vw,3.6rem);font-weight:900;line-height:1;font-variant-numeric:tabular-nums}
+.reloj span{color:var(--claro);font-size:.85rem}
+.centro{text-align:center;max-width:460px;margin:0 auto}
+.pant{position:relative;margin-top:16px;background:#000;border-radius:14px;overflow:hidden;aspect-ratio:16/9}
+.pant iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.tapa{position:absolute;inset:0;z-index:2}
+.entrar{position:absolute;inset:0;z-index:4;display:grid;place-content:center;justify-items:center;gap:14px;background:rgba(5,6,28,.86);border:0;color:#fff;font:800 1.15rem/1.3 Inter,sans-serif;cursor:pointer;width:100%;padding:16px}
+.entrar i{width:78px;height:78px;border-radius:50%;background:#D63F00;display:grid;place-items:center}
+.entrar svg{width:34px;height:34px;fill:#fff}
+.ctl{position:absolute;z-index:3;right:10px;bottom:10px;display:flex;gap:8px}
+.ctl button{width:44px;height:44px;border-radius:10px;border:0;background:rgba(5,6,28,.72);display:grid;place-items:center;cursor:pointer}
+.ctl svg{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.pant.full{position:fixed;inset:0;margin:0;border-radius:0;aspect-ratio:auto;z-index:50}
+footer{color:#8d95c4;font-size:.78rem;text-align:center;margin-top:34px}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <div class="top"><img src="img/logo-aq-blanco.webp" alt="AQ Finanzas"></div>
+  <div class="top"><img src="/img/logo-aq-blanco.webp" alt="AQ Finanzas"></div>
+  <h1>Cómo construir un patrimonio de US$200.000 desde cero</h1>
 
-  <section class="hero">
-    <span class="chip"><i></i>Clase en vivo · Gratis</span>
-    <h1>Construye un patrimonio de <span class="n">$200K</span> mínimo, desde cero</h1>
-    <p class="sub">Incluso si hoy empiezas con poco capital. Te muestro el camino que yo mismo uso y enseño, paso a paso y sin rodeos.</p>
-    <div class="foto"><img src="img/aq-hero.webp" alt="Alejandro Quiñones"></div>
-    <div class="firma"><b>Alejandro Quiñones</b><span>Estratega de inversión · Creador del Método RCR</span></div>
+  <section id="reg" hidden>
+    <p class="cuando"><b>Jueves 17 de diciembre</b><br>7:00 p. m. Colombia · 8:00 p. m. Venezuela</p>
+    <form class="caja" id="f" novalidate>
+      <label for="nom">Nombre y apellido</label>
+      <input id="nom" autocomplete="name" maxlength="80">
+      <label for="num">WhatsApp</label>
+      <div class="tel"><select id="cod" aria-label="País"></select><input id="num" type="tel" inputmode="tel" autocomplete="tel-national" maxlength="16"></div>
+      <p class="error" id="err" role="alert" hidden></p>
+      <button class="btn" id="bf">Entrar a la clase</button>
+      <p class="chico">Usaré tu WhatsApp para escribirte sobre esta clase.</p>
+    </form>
+  </section>
 
-    <div class="cuando">
-      <div class="dia">Jueves 3 de diciembre</div>
-      <div class="hora">7:00 p. m. Colombia · 8:00 p. m. Venezuela · 6:00 p. m. México</div>
-      <div class="local" id="local" hidden>En tu país: <b id="localHora"></b></div>
-      <div class="reloj" id="reloj">
-        <div><b id="d">0</b><span>días</span></div>
-        <div><b id="h">00</b><span>horas</span></div>
-        <div><b id="m">00</b><span>min</span></div>
-        <div><b id="s">00</b><span>seg</span></div>
+  <section id="esp" hidden>
+    <div class="centro">
+      <p class="cuando" id="hola"></p>
+      <div class="reloj" id="reloj"></div>
+      <p>Deja esta página abierta. La clase empieza sola a la hora exacta.</p>
+      <p class="chico" id="local"></p>
+    </div>
+  </section>
+
+  <section id="cla" hidden>
+    <div class="pant" id="pant">
+      <iframe id="vid" allow="autoplay; fullscreen" title="Clase con Alejandro Quiñones"></iframe>
+      <div class="tapa"></div>
+      <div class="ctl">
+        <button id="bson" aria-label="Quitar el sonido"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path id="ond" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg></button>
+        <button id="bful" aria-label="Pantalla completa"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
       </div>
+      <button class="entrar" id="ent"><i><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></i><span id="entt">Entrar a la clase</span></button>
     </div>
-
-    <div class="cta">
-      <a class="btn js-cal" id="btnCal" href="#" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18M12 14v4M10 16h4"/></svg>
-        Agendar la clase en mi calendario
-      </a>
-      <a class="alt js-ics" id="btnIcs" href="#">¿Usas iPhone? Agrégala al calendario de Apple</a>
-      <p class="nota">Un clic y te queda en tu Google Calendar con recordatorio. El enlace de Zoom lo compartimos el jueves.</p>
-    </div>
+    <p class="chico">¿Se te cortó? Recarga la página y vuelves al punto por donde va la clase.</p>
   </section>
 
-  <section class="bloque">
-    <h2>Lo que vas a llevarte esa noche</h2>
-    <ul class="lista">
-      <li><div class="num">1</div><div><b>Por qué $200K sí es una meta posible para ti</b><span>Los números reales detrás de construir patrimonio aunque empieces con poco.</span></div></li>
-      <li><div class="num">2</div><div><b>Las dos puertas para hacer crecer tu dinero</b><span>Inversión de tiempo corto e inversión de mediano y largo plazo: cuál va contigo.</span></div></li>
-      <li><div class="num">3</div><div><b>El Método RCR en acción</b><span>Rentabilidad, Consistencia y Riesgo: cómo decidir cada inversión con reglas, no con emociones.</span></div></li>
-      <li><div class="num">4</div><div><b>Tu primer paso desde mañana</b><span>Sales de la clase sabiendo exactamente qué hacer, con lo que tienes hoy.</span></div></li>
-    </ul>
-    <p class="para">Quédate hasta el final: al cierre de la clase tengo algo especial para quienes estén conectados en vivo.</p>
-    <div class="yo">
-      <img src="img/aq-autor-circulo.jpg" alt="Alejandro Quiñones">
-      <p>«Llevo más de 15 años en finanzas y soy autor de <i>La Arquitectura del Dinero</i>. Esta clase la preparé para ti. Agéndala ya y nos vemos el jueves.»</p>
+  <section id="fin" hidden>
+    <div class="centro" style="margin-top:26px">
+      <p><b>La clase ya terminó. Gracias por acompañarme.</b></p>
+      <p style="color:var(--claro);margin-top:10px">Mañana viernes, a las 8:00 a. m. Colombia (9:00 a. m. Venezuela), te comparto el siguiente paso por la comunidad de WhatsApp.</p>
+      <a class="btn" href="/grabacion">Ver la grabación</a>
     </div>
   </section>
 
-  <section class="final">
-    <h2>Guarda tu lugar ahora</h2>
-    <p>Jueves 3 de diciembre · 7:00 p. m. hora Colombia</p>
-    <div class="cta"><a class="btn js-cal" href="#" target="_blank" rel="noopener">Agendar la clase en mi calendario</a></div>
-  </section>
-
-  <footer>© AQ Finanzas · Alejandro A. Quiñones Y. · Contenido educativo, no es asesoría financiera.</footer>
+  <footer>© AQ Finanzas · Contenido educativo, no es asesoría financiera. Los resultados pasados no garantizan resultados futuros.</footer>
 </div>
 
+<script src="https://player.vimeo.com/api/player.js"></script>
 <script>
 (function(){
-  // Clase: jueves 3-dic-2026, 7:00 p. m. hora Colombia (UTC-5) = 00:00 UTC del 4-dic. Duración 90 min.
-  var INICIO = Date.UTC(2026,11,4,0,0,0), FIN = INICIO + 90*60000;
-  var TITULO = 'Clase en vivo: Construye un patrimonio de $200K mínimo, desde cero · Alejandro Quiñones';
-  var DETALLE = 'Clase en vivo y gratuita con Alejandro Quiñones (AQ Finanzas).\n\nConstruye un patrimonio de $200K mínimo, desde cero e incluso con poco capital.\n\nEl enlace de Zoom se comparte el jueves 3 de diciembre. Conéctate puntual: al final hay algo especial para quienes estén en vivo.\n\nMás información: https://aqfinanzas.com/clase';
-  function z(t){ return new Date(t).toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,''); }
-  var src = (new URLSearchParams(location.search).get('src') || 'directo');
-  var gcal = 'https://calendar.google.com/calendar/render?action=TEMPLATE'
-    + '&text=' + encodeURIComponent(TITULO)
-    + '&dates=' + z(INICIO) + '/' + z(FIN)
-    + '&details=' + encodeURIComponent(DETALLE)
-    + '&location=' + encodeURIComponent('En línea · el enlace de Zoom se comparte el jueves')
-    + '&ctz=America/Bogota';
-  var ics = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//AQ Finanzas//Clase//ES','BEGIN:VEVENT',
-    'UID:clase-20261203@aqfinanzas.com','DTSTAMP:' + z(Date.now()),'DTSTART:' + z(INICIO),'DTEND:' + z(FIN),
-    'SUMMARY:' + TITULO,'DESCRIPTION:' + DETALLE.replace(/\n/g,'\\n').replace(/,/g,'\\,'),
-    'LOCATION:En línea','BEGIN:VALARM','TRIGGER:-PT60M','ACTION:DISPLAY','DESCRIPTION:Tu clase empieza en 1 hora','END:VALARM',
-    'END:VEVENT','END:VCALENDAR'].join('\r\n');
-  var icsUrl = 'data:text/calendar;charset=utf-8,' + encodeURIComponent(ics);
+  // ===== Datos de la clase (cambiar aquí para la próxima) =====
+  var CLASE='2026-12-17', INICIO=Date.parse('2026-12-17T19:00:00-05:00'), DUR=5119, VIDEO='1248544099', HASH='14a258fcf7';
+  var API='https://app.aqfinanzas.com/api/clase-vista';
+  // Prueba: ?prueba=1 empieza a los 20 segundos · ?prueba=60 entra como si fuera el minuto 60. No cuenta en la lista real.
+  var q=new URLSearchParams(location.search), pr=q.get('prueba');
+  if(pr!==null){ CLASE='prueba'; var g0=+sessionStorage.getItem('pr-ini'+pr); INICIO=g0||(Date.now()+(+pr>1?-pr*6e4:2e4)); sessionStorage.setItem('pr-ini'+pr,INICIO); }
+  var $=function(i){return document.getElementById(i)}, dif=0, pl=null, viendo=false, son=true, yo=null, estado='';
+  var ahora=function(){return Date.now()+dif}, pos=function(){return (ahora()-INICIO)/1000};
+  function ev(n){try{fbq('trackCustom',n,{pagina:'clase'})}catch(e){}try{clarity('event',n)}catch(e){}}
+  function api(o,fin){o.clase=CLASE;if(yo){o.tel=yo.tel;o.nombre=yo.nombre}var t=Date.now();
+    return fetch(API,{method:'POST',body:JSON.stringify(o),keepalive:!!fin}).then(function(r){return r.json()}).then(function(d){if(d.ahora&&pr===null&&Date.now()-t<4000)dif=d.ahora-(t+Date.now())/2;return d})}
+  try{yo=JSON.parse(localStorage.getItem('clase-yo')||'null')}catch(e){}
+  api({accion:'hora'}).catch(function(){});
 
-  function ev(n){ try { fbq('trackCustom', n, { pagina: 'clase', origen: src }); } catch (e) {} try { if (window.clarity) clarity('event', n); } catch (e) {} }
-  document.querySelectorAll('.js-cal').forEach(function(a){ a.href = gcal; a.addEventListener('click', function(){ ev('AgendoClaseGoogle'); }); });
-  var bi = document.getElementById('btnIcs');
-  bi.href = icsUrl; bi.setAttribute('download', 'clase-alejandro-quinones.ics');
-  bi.addEventListener('click', function(){ ev('AgendoClaseApple'); });
+  // Países
+  var PA=[['VE','🇻🇪',58,'Caracas','412 123 4567'],['CO','🇨🇴',57,'Bogota','310 123 4567'],['EC','🇪🇨',593,'Guayaquil','99 123 4567'],['PE','🇵🇪',51,'Lima','912 345 678'],['CL','🇨🇱',56,'Santiago','9 1234 5678'],['MX','🇲🇽',52,'Mexico_City','55 1234 5678'],['AR','🇦🇷',54,'Buenos_Aires','9 11 2345 6789'],['US','🇺🇸',1,'New_York','305 123 4567'],['ES','🇪🇸',34,'Madrid','612 345 678'],['PA','🇵🇦',507,'Panama','6123 4567'],['DO','🇩🇴',1,'Santo_Domingo','809 123 4567'],['CR','🇨🇷',506,'Costa_Rica','8123 4567'],['GT','🇬🇹',502,'Guatemala','5123 4567'],['SV','🇸🇻',503,'El_Salvador','7123 4567'],['HN','🇭🇳',504,'Tegucigalpa','9123 4567'],['NI','🇳🇮',505,'Managua','8123 4567'],['BO','🇧🇴',591,'La_Paz','7123 4567'],['PY','🇵🇾',595,'Asuncion','981 123 456'],['UY','🇺🇾',598,'Montevideo','94 123 456'],['BR','🇧🇷',55,'Sao_Paulo','11 91234 5678'],['IT','🇮🇹',39,'Rome','312 345 6789'],['PT','🇵🇹',351,'Lisbon','912 345 678'],['','Otro +','','','Con el código de tu país']];
+  var tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){}
+  PA.forEach(function(p,i){var o=new Option(p[2]?p[1]+' +'+p[2]:p[1],i);if(p[3]&&tz.indexOf(p[3])>-1)o.selected=true;$('cod').add(o)});
+  function ej(){$('num').placeholder=PA[$('cod').value][4]} $('cod').onchange=ej;ej();
 
-  // Hora en el país de quien visita
-  try {
-    var tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
-    if (tz && tz !== 'America/Bogota') {
-      var t = new Date(INICIO).toLocaleString('es', { weekday:'long', day:'numeric', month:'long', hour:'numeric', minute:'2-digit' });
-      document.getElementById('localHora').textContent = t;
-      document.getElementById('local').hidden = false;
-    }
-  } catch (e) {}
+  $('f').onsubmit=function(e){e.preventDefault();
+    var n=$('nom').value.trim(), d=$('num').value.replace(/\D/g,''), c=String(PA[$('cod').value][2]);
+    if(c&&d.indexOf(c)===0&&d.length>10)d=d.slice(c.length); if(c&&c!=='39')d=d.replace(/^0+/,'');
+    var m=n.length<3?'Escribe tu nombre y apellido.':(d.length<(c?7:10)||(c+d).length>15)?'Revisa tu número de WhatsApp: parece incompleto.':'';
+    $('err').hidden=!m;$('err').textContent=m;if(m)return;
+    yo={nombre:n,tel:c+d};$('bf').disabled=true;$('bf').textContent='Entrando…';
+    var sigue=function(){try{localStorage.setItem('clase-yo',JSON.stringify(yo))}catch(e){}ev('EntroClase');estado='';mirar(true)};
+    api({accion:'entrar'}).then(sigue,sigue)};
 
-  // Cuenta regresiva
-  function p(n){ return (n<10?'0':'') + n; }
-  function tick(){
-    var r = Math.max(0, INICIO - Date.now()), s = Math.floor(r/1000);
-    document.getElementById('d').textContent = Math.floor(s/86400);
-    document.getElementById('h').textContent = p(Math.floor(s%86400/3600));
-    document.getElementById('m').textContent = p(Math.floor(s%3600/60));
-    document.getElementById('s').textContent = p(s%60);
+  // ===== Qué se ve en cada momento =====
+  function poner(e){if(estado===e)return false;estado=e;['reg','esp','cla','fin'].forEach(function(i){$(i).hidden=i!==e});document.body.classList.toggle('sala',e==='cla');return true}
+  function dos(n){return(n<10?'0':'')+n}
+  function mirar(toque){var p=pos();
+    if(p>=DUR){if(poner('fin')){viendo=false;$('pant').classList.remove('full');if(pl){pl.unload().catch(function(){})}}return}
+    if(!yo){poner('reg');return}
+    if(p<0){if(poner('esp')){$('hola').textContent='Listo, '+yo.nombre.split(' ')[0]+'. Ya tienes tu lugar.';try{if(tz!=='America/Bogota')$('local').textContent='En tu país: '+new Date(INICIO).toLocaleString('es',{weekday:'long',day:'numeric',month:'long',hour:'numeric',minute:'2-digit'})}catch(e){}cargar()}
+      var s=Math.ceil(-p),u=[[Math.floor(s/86400),'días'],[Math.floor(s%86400/3600),'horas'],[Math.floor(s%3600/60),'min'],[s%60,'seg']];if(!u[0][0])u.shift();
+      $('reloj').innerHTML=u.map(function(x){return '<div><b>'+dos(x[0])+'</b><span>'+x[1]+'</span></div>'}).join('');return}
+    if(poner('cla')){cargar();if(toque!=='x')arrancar()}
   }
-  tick(); setInterval(tick, 1000);
+
+  // ===== Video: sin barra, siempre en el punto por donde va la clase =====
+  function cargar(){if(pl)return;$('vid').src='https://player.vimeo.com/video/'+VIDEO+'?h='+HASH+'&controls=0&keyboard=0&title=0&byline=0&portrait=0&pip=0&dnt=1&playsinline=1';
+    pl=new Vimeo.Player($('vid'));
+    Promise.all([pl.getVideoWidth(),pl.getVideoHeight()]).then(function(d){if(d[0]&&d[1])$('pant').style.aspectRatio=d[0]+'/'+d[1]}).catch(function(){});
+    pl.on('playing',function(){viendo=true;$('ent').hidden=son});
+    pl.on('pause',function(){viendo=false;if(estado==='cla'&&pos()<DUR-3)setTimeout(function(){if(!viendo)pl.play().catch(boton)},400)});
+  }
+  function boton(){$('ent').hidden=false;$('entt').textContent='Entrar a la clase'}
+  function pintaSon(){$('ond').style.display=son?'':'none';$('bson').setAttribute('aria-label',son?'Quitar el sonido':'Activar el sonido')}
+  function alinear(){return pl.getCurrentTime().then(function(t){var p=pos();if(p>0&&p<DUR-2&&Math.abs(t-p)>4)return pl.setCurrentTime(p)}).catch(function(){})}
+  // Al llegar la hora: intenta con sonido; si el navegador no lo permite, arranca en silencio y pide un toque.
+  function arrancar(){pl.ready().then(function(){return pl.play()}).then(function(){son=true;pintaSon();$('ent').hidden=true;alinear()}).catch(function(){
+      son=false;pl.setMuted(true).then(function(){return pl.play()}).then(function(){alinear();$('ent').hidden=false;$('entt').textContent='Toca para activar el sonido';pintaSon()}).catch(boton)})}
+  $('ent').onclick=function(){son=true;pl.setMuted(false);pl.setVolume(1).catch(function(){});pl.play().then(function(){$('ent').hidden=true;alinear()}).catch(boton);pintaSon();
+    setTimeout(function(){pl.getPaused().then(function(x){if(x)arrancar()}).catch(function(){})},2500)};
+  $('bson').onclick=function(){son=!son;pl.setMuted(!son);pintaSon();if(son)$('ent').hidden=true};
+  $('bful').onclick=function(){var c=$('pant');if(document.fullscreenElement){document.exitFullscreen();return}if(c.classList.contains('full')){c.classList.remove('full');return}
+    if(c.requestFullscreen)c.requestFullscreen().catch(function(){c.classList.add('full')});else c.classList.add('full')};
+  setInterval(function(){if(estado==='cla'&&viendo)alinear()},5000);
+  document.addEventListener('visibilitychange',function(){if(!document.hidden&&estado==='cla'&&pl)pl.play().then(alinear).catch(boton)});
+
+  // ===== Asistencia: un aviso cada 30 s mientras el video corre =====
+  function late(){if(estado==='cla'&&viendo&&yo)api({accion:'latido',min:Math.floor(pos()/60)}).catch(function(){})}
+  setInterval(late,30000);setInterval(function(){if(estado==='cla'&&viendo&&!late.ya){late.ya=1;late()}},2000);
+  // Quien ya se había registrado en este equipo queda anotado en esta clase.
+  if(yo)api({accion:'entrar'}).catch(function(){});
+  mirar();setInterval(mirar,500);
 })();
 </script>
 <script>
+(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","z3rvf294da");
 !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
-fbq('init','1875412480497286');
-fbq('track','PageView');
+fbq('init','1875412480497286');fbq('track','PageView');try{clarity('set','pagina','clase-17dic')}catch(e){}
 </script>
 </body>
 </html>
