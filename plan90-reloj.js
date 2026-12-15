@@ -47,6 +47,15 @@
      personal: termina a las 12 de la noche de su día 7, en su hora local. Reemplaza las 24 h. */
   function leerP7() { try { var v = +localStorage.getItem('aq_p7_fin'); if (v) return v; } catch (e) {} var m = document.cookie.match(/(?:^|; )aq_p7_fin=(\d+)/); return m ? +m[1] : 0; }
   var P7FIN = leerP7(); if (P7FIN) fin = P7FIN;
+  /* 15-dic-2026: lanzamiento de la clase del jue 17-dic (sí de Alejandro: que todos vean US$167).
+     Desde el jue 17-dic 7:00 p. m. COL hasta el cierre (vie 18-dic 8:00 p. m. COL) TODOS ven el precio especial,
+     aunque se les hayan vencido sus 24 h o su prueba de 7 días, y el contador corre hasta el cierre real.
+     Fuera de esa ventana siguen las 24 h por persona. Para el próximo lanzamiento: cambiar estas dos fechas
+     (y CIERRA_P90 en candado.js). */
+  var LANZA = Date.parse('2026-12-17T19:00:00-05:00'), CIERRE = Date.parse('2026-12-18T20:00:00-05:00');
+  var ENLANZ = ahora >= LANZA && ahora < CIERRE;
+  if (ENLANZ) { fin = CIERRE; }
+  var P7TXT = ENLANZ ? 0 : P7FIN; // en el lanzamiento el contador muestra el cierre, no el día 7
   // Panel de la prueba: visita a la página de venta y clic en pagar de quienes vienen de la prueba.
   function p7ev(tipo) { try { var d = JSON.stringify({ accion: 'ev', tipo: tipo, detalle: location.pathname }); if (navigator.sendBeacon) navigator.sendBeacon('https://app.excedente.net/api/prueba7', new Blob([d], { type: 'text/plain' })); } catch (e) {} }
   if (P7FIN) { p7ev('visita_venta'); document.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('a.pagar'); if (a) p7ev('checkout'); }, true); }
@@ -103,8 +112,8 @@
   function caja(clase) {
     var d = document.createElement('div'); d.className = 'p90r ' + (clase || '');
     d.innerHTML = (ANTES ? '<div><div class="t">🛒 El carrito abre el viernes 20 de noviembre</div><small>8:00 a. m. Colombia · 9:00 a. m. Venezuela. Abre en:</small></div>'
-      : '<div><div class="t">⏳ Tu precio especial de US$167 termina en</div><small>' + (P7FIN ? 'Cierra a las 12 de la noche de tu día 7. Después sube a US$397.' : 'Después sube a US$397. Este tiempo es solo para ti.') + '</small></div>') +
-      '<div class="d">' + (P7FIN ? '<span data-dd>0<i>DÍAS</i></span>' : '') + '<span data-h>00<i>HORAS</i></span><span data-m>00<i>MIN</i></span><span data-s>00<i>SEG</i></span></div>';
+      : '<div><div class="t">⏳ Tu precio especial de US$167 termina en</div><small>' + (ENLANZ ? 'Las inscripciones cierran el viernes 18 de diciembre: 8:00 p. m. Colombia · 9:00 p. m. Venezuela.' : P7TXT ? 'Cierra a las 12 de la noche de tu día 7. Después sube a US$397.' : 'Después sube a US$397. Este tiempo es solo para ti.') + '</small></div>') +
+      '<div class="d">' + (P7TXT ? '<span data-dd>0<i>DÍAS</i></span>' : '') + '<span data-h>00<i>HORAS</i></span><span data-m>00<i>MIN</i></span><span data-s>00<i>SEG</i></span></div>';
     return d;
   }
   var relojes = [];
@@ -112,7 +121,7 @@
     var r = fin - Date.now();
     if (r <= 0 && !FORZ) { location.reload(); return; } // se venció con la página abierta: se muestra el precio nuevo
     var p = partesT(r), dd = 0;
-    if (P7FIN) { dd = Math.floor(+p[0] / 24); var hh = +p[0] % 24; p[0] = (hh < 10 ? '0' : '') + hh; }
+    if (P7TXT) { dd = Math.floor(+p[0] / 24); var hh = +p[0] % 24; p[0] = (hh < 10 ? '0' : '') + hh; }
     relojes.forEach(function (el) {
       if (el.classList.contains('p90fijo')) { el.textContent = (ANTES ? '🛒 El carrito abre en ' : '⏳ Precio especial termina en ') + (dd ? dd + (dd === 1 ? ' día ' : ' días ') : '') + p.join(':'); return; }
       var ed = el.querySelector('[data-dd]'); if (ed) ed.firstChild.nodeValue = dd;
