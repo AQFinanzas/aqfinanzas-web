@@ -8,19 +8,29 @@
        aqfinanzas.com/g    → Grabación de la clase (7 días)
    - pago-plan90 con ?cuota= (cuotas 2 y 3) sigue abierta siempre.
    - Para reabrir todo: poner ABIERTO = true.
+   - 15-dic-2026: la venta del Plan 90 Días cierra sola en CIERRA_P90 (vie 18-dic 8:00 p. m. COL).
+     Para reabrirla: CIERRA_P90 = 0 (o una fecha nueva). La grabación no se cierra.
+     Prueba: ?candado=cerrado
    ============================================================ */
 (function () {
   var ABIERTO = true;
   var s = document.currentScript, k = (s && s.getAttribute('data-k')) || 'p90';
   var DIAS = 7, WA = '573105104847';
-  if (ABIERTO) return;
+  var CIERRA_P90 = Date.parse('2026-12-18T20:00:00-05:00');
   if (k === 'p90' && /[?&]cuota=/.test(location.search)) return;
+  var prueba = k === 'p90' && /[?&]candado=cerrado/.test(location.search);
+  var falta = k === 'p90' && CIERRA_P90 ? CIERRA_P90 - Date.now() : Infinity;
+  if (ABIERTO && falta > 0 && !prueba) {
+    // Página abierta a la hora del cierre: se recarga y queda cerrada.
+    if (falta < Infinity) { var iv = setInterval(function () { if (Date.now() >= CIERRA_P90) { clearInterval(iv); location.reload(); } }, 5000); }
+    return;
+  }
   function leer(n) {
     try { var v = +localStorage.getItem(n); if (v) return v; } catch (e) {}
     var m = document.cookie.match(new RegExp('(?:^|; )' + n + '=(\\d+)')); return m ? +m[1] : 0;
   }
   var t = leer('aq_hab_' + k);
-  if (t && Date.now() - t < DIAS * 864e5) return;
+  if (!prueba && t && Date.now() - t < DIAS * 864e5) return;
   var txt = k === 'grab'
     ? { t: 'Esta grabación ya no está disponible', p: 'Si quieres verla, escríbeme por WhatsApp y te envío el acceso.', w: 'Hola Alejandro, quiero ver la grabación de la clase.' }
     : { t: 'Las inscripciones al Plan 90 Días están cerradas por ahora', p: 'Si quieres entrar, escríbeme por WhatsApp y te envío el acceso.', w: 'Hola Alejandro, quiero información del Plan 90 Días Excedente.' };
