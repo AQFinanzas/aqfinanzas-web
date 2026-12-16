@@ -218,7 +218,7 @@ footer{color:#8d95c4;font-size:.78rem;text-align:center;margin-top:34px}
   // Al llegar la hora: intenta con sonido; si el navegador no lo permite, arranca en silencio y pide un toque.
   function arrancar(){pl.ready().then(function(){return pl.play()}).then(function(){son=true;pintaSon();$('ent').hidden=true;alinear()}).catch(function(){
       son=false;pl.setMuted(true).then(function(){return pl.play()}).then(function(){alinear();$('ent').hidden=false;$('entt').textContent='Toca para activar el sonido';pintaSon()}).catch(boton)})}
-  $('ent').onclick=function(){son=true;pl.setMuted(false);pl.setVolume(1).catch(function(){});pl.play().then(function(){$('ent').hidden=true;alinear()}).catch(boton);pintaSon();
+  $('ent').onclick=function(){son=true;calla=0;$('ent').hidden=true;pl.setMuted(false);pl.setVolume(1).catch(function(){});pl.play().then(function(){$('ent').hidden=true;alinear()}).catch(boton);pintaSon();
     setTimeout(function(){pl.getPaused().then(function(x){if(x)arrancar()}).catch(function(){})},2500)};
   $('bson').onclick=function(){son=!son;pl.setMuted(!son);pintaSon();if(son)$('ent').hidden=true};
   $('bful').onclick=function(){var c=$('pant');if(document.fullscreenElement){document.exitFullscreen();return}if(c.classList.contains('full')){c.classList.remove('full');return}
@@ -244,7 +244,9 @@ footer{color:#8d95c4;font-size:.78rem;text-align:center;margin-top:34px}
   $('bar').onchange=function(){mueve=false;irA(+$('bar').value)};
   setInterval(function(){if(estado!=='cla'||!pl)return;if(pausado||mueve){pinta();return}pl.getCurrentTime().then(function(t){if(!pausado)cur=t;pinta()}).catch(function(){})},500);
   // Vimeo puede arrancar en silencio por su cuenta sin avisar: si pasa, se pide el toque para activar el sonido.
-  var calla=0;setInterval(function(){if(estado!=='cla'||!pl||!viendo||!son||pausado){calla=0;return}pl.getMuted().then(function(m){calla=m?calla+1:0;if(calla>1&&son&&!pausado){calla=0;son=false;pintaSon();$('ent').hidden=false;$('entt').textContent='Toca para activar el sonido'}}).catch(function(){})},700);
+  var calla=0;setInterval(function(){if(estado!=='cla'||!pl||!viendo||pausado){calla=0;return}pl.getMuted().then(function(m){
+      if(!m){calla=0;if(!$('ent').hidden){son=true;pintaSon();$('ent').hidden=true}return}
+      calla=son?calla+1:0;if(calla>2&&!pausado){calla=0;son=false;pintaSon();$('ent').hidden=false;$('entt').textContent='Toca para activar el sonido'}}).catch(function(){})},700);
   setInterval(function(){if(estado==='cla'&&viendo)alinear()},5000);
   document.addEventListener('visibilitychange',function(){if(!document.hidden&&estado==='cla'&&pl&&!pausado)pl.play().then(alinear).catch(boton)});
 
