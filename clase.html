@@ -232,7 +232,7 @@ footer{color:#8d95c4;font-size:.78rem;text-align:center;margin-top:34px}
     $('ald').hidden=sigue||pausado||pos()>=DUR;
     $('bpla').setAttribute('aria-label',pausado?'Continuar':'Pausar');$('ipla').setAttribute('d',pausado?'M7 4.5v15l12-7.5z':'M8 5v14M16 5v14');
     $('pau').hidden=!pausado;$('pa1').textContent=sigue?'Volver a donde va la clase':'Continuar donde la dejé';$('pa2').textContent=sigue?'Ver desde el principio':'Ir a donde va la clase';$('pa2').hidden=!sigue&&pos()>=DUR}
-  function tocar(t){pausado=false;cur=t;pinta();pl.setCurrentTime(t).catch(function(){});pl.play().catch(arrancar)}
+  function tocar(t){pausado=false;cur=t;pinta();if(!$('ent').hidden||son){son=true;pintaSon();$('ent').hidden=true;pl.setMuted(false).catch(function(){})}pl.setCurrentTime(t).catch(function(){});pl.play().catch(arrancar)}
   function alDia(){sigue=true;if(pos()>=DUR){mirar();return}tocar(pos())}
   function irA(t){if(t>=pos()-8){alDia();return}sigue=false;tocar(Math.max(0,t))}
   function pausar(){pausado=true;viendo=false;$('ent').hidden=true;pl.pause().catch(function(){});pinta()}
@@ -243,6 +243,8 @@ footer{color:#8d95c4;font-size:.78rem;text-align:center;margin-top:34px}
   $('bar').oninput=function(){mueve=true;pinta()};
   $('bar').onchange=function(){mueve=false;irA(+$('bar').value)};
   setInterval(function(){if(estado!=='cla'||!pl)return;if(pausado||mueve){pinta();return}pl.getCurrentTime().then(function(t){if(!pausado)cur=t;pinta()}).catch(function(){})},500);
+  // Vimeo puede arrancar en silencio por su cuenta sin avisar: si pasa, se pide el toque para activar el sonido.
+  var calla=0;setInterval(function(){if(estado!=='cla'||!pl||!viendo||!son||pausado){calla=0;return}pl.getMuted().then(function(m){calla=m?calla+1:0;if(calla>1&&son&&!pausado){calla=0;son=false;pintaSon();$('ent').hidden=false;$('entt').textContent='Toca para activar el sonido'}}).catch(function(){})},700);
   setInterval(function(){if(estado==='cla'&&viendo)alinear()},5000);
   document.addEventListener('visibilitychange',function(){if(!document.hidden&&estado==='cla'&&pl&&!pausado)pl.play().then(alinear).catch(boton)});
 
