@@ -188,10 +188,10 @@ window.ARTICULOS = [
  {
    "slug": "invertir-en-la-bolsa-de-estados-unidos-desde-mexico",
    "titulo": "Cómo invertir en la bolsa de Estados Unidos desde México (guía 2026)",
-   "resumen": "Las opciones reales para invertir en Wall Street desde México, cómo mover tu dinero, qué pasa con los impuestos y cómo dar tu primer paso con riesgo controlado.",
+   "resumen": "GBM, Hapi, Fintual e Interactive Brokers comparados: cuánto cobran, qué pasa con el tipo de cambio y quién le paga al SAT.",
    "categoria": "Bolsa de Nueva York",
    "fecha": "2026-11-27",
-   "minutos": 6,
+   "minutos": 8,
    "imagen": "/blog/img/invertir-en-la-bolsa-de-estados-unidos-desde-mexico.jpg"
  },
  {
