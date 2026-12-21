@@ -114,6 +114,15 @@ window.ARTICULOS = [
   "imagen": "/blog/img/que-es-una-accion.jpg"
  },
  {
+  "slug": "podcast-metodo-rcr-rentabilidad-sola-te-puede-quebrar",
+  "titulo": "Método RCR: por qué la rentabilidad sola te puede quebrar (podcast)",
+  "resumen": "Episodio 3 de mi podcast La Arquitectura del Dinero: la matemática de las pérdidas y los tres filtros del Método RCR para cuidar tu cuenta. Con transcripción completa.",
+  "categoria": "Método RCR",
+  "fecha": "2026-12-21",
+  "minutos": 8,
+  "imagen": "/blog/img/podcast-metodo-rcr-rentabilidad-sola-te-puede-quebrar.jpg"
+ },
+ {
   "slug": "podcast-empezar-a-invertir-con-poco-dinero",
   "titulo": "¿Cómo empezar a invertir en la bolsa de EE. UU. desde Latinoamérica con poco dinero? (podcast)",
   "resumen": "Episodio 2 de mi podcast La Arquitectura del Dinero: el orden para empezar a invertir en la bolsa de EE. UU. con poco dinero desde Latinoamérica. Con transcripción completa.",
