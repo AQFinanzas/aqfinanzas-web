@@ -114,6 +114,15 @@ window.ARTICULOS = [
   "imagen": "/blog/img/que-es-una-accion.jpg"
  },
  {
+  "slug": "podcast-stop-loss-cuanto-arriesgar-por-operacion",
+  "titulo": "Stop loss: cuánto arriesgar por operación sin perder tu cuenta (podcast)",
+  "resumen": "Episodio 4 de mi podcast La Arquitectura del Dinero: cuánto arriesgar por operación, dónde poner el stop loss y cómo calcular el tamaño de la posición con el Método RCR. Con transcripción completa.",
+  "categoria": "Método RCR",
+  "fecha": "2026-12-28",
+  "minutos": 9,
+  "imagen": "/blog/img/podcast-stop-loss-cuanto-arriesgar-por-operacion.jpg"
+ },
+ {
   "slug": "podcast-metodo-rcr-rentabilidad-sola-te-puede-quebrar",
   "titulo": "Método RCR: por qué la rentabilidad sola te puede quebrar (podcast)",
   "resumen": "Episodio 3 de mi podcast La Arquitectura del Dinero: la matemática de las pérdidas y los tres filtros del Método RCR para cuidar tu cuenta. Con transcripción completa.",
